@@ -1,44 +1,39 @@
-.. note::
+.. note:: 
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    Hallo und willkommen in der SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community auf Facebook! Tauche gemeinsam mit anderen Technikbegeisterten noch tiefer in die Welt von Raspberry Pi, Arduino und ESP32 ein.
 
-    **Why Join?**
+    **Warum beitreten?**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **Fachkundige Unterstützung**: Löse Probleme nach dem Kauf sowie technische Herausforderungen mit Unterstützung unserer Community und unseres Teams.
+    - **Lernen & Teilen**: Tausche Tipps und Anleitungen aus, um deine Fähigkeiten weiter auszubauen.
+    - **Exklusive Vorschauen**: Erhalte frühzeitigen Zugriff auf neue Produktankündigungen und exklusive Einblicke.
+    - **Spezielle Rabatte**: Profitiere von exklusiven Rabatten auf unsere neuesten Produkte.
+    - **Festliche Aktionen und Gewinnspiele**: Nimm an Gewinnspielen und saisonalen Aktionen teil.
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 Bereit, gemeinsam mit uns zu entdecken und kreativ zu werden? Klicke auf [|link_sf_facebook|] und tritt noch heute bei!
 
 .. _install_raspberry_os:
 
-Installing Raspberry Pi OS
+Installation von Raspberry Pi OS
 ================================================================================
 
+In diesem Kapitel erfährst du, wie du das Betriebssystem installierst. Alle Installationsschritte basieren auf dem |link_rpi_imager|, den du zunächst installieren musst.
 
-In this chapter, you will learn how to install the operating systems. All the installation steps depend on the |link_rpi_imager|, which you need to install first.
-
-
-
-You can choose an installation method based on whether you have a Micro SD card or an NVMe SSD available.
-
-
+Du kannst die Installationsmethode abhängig davon wählen, ob dir eine Micro-SD-Karte oder eine NVMe-SSD zur Verfügung steht.
 
 **Using a Micro SD Card Only**
 
-  If you are only using a Micro SD card, you can simply follow the first method below.
+  Wenn du ausschließlich eine Micro-SD-Karte verwendest, kannst du einfach der ersten Methode unten folgen.
 
 **Using an M.2 NVMe SSD**
 
-  * If you have an **M.2 NVMe SSD Enclosure Adapter**, you can connect your SSD to your computer using the adapter and follow the second method to install the OS.  
+  * Wenn du einen **M.2 NVMe SSD Enclosure Adapter** besitzt, kannst du deine SSD über diesen Adapter mit deinem Computer verbinden und der zweiten Methode zur Installation des Betriebssystems folgen.  
 
     .. image:: img/m2_nvme_adapter.png  
         :width: 300
         :align: center
   
-  * If you do not have the adapter shown above, you can first install the OS on a Micro SD card using the first method, then use the third method to copy the system from the Micro SD card to your M.2 NVMe SSD.  
+  * Wenn du den oben gezeigten Adapter nicht besitzt, kannst du zuerst die Installation des Betriebssystems mithilfe der ersten Methode auf einer Micro-SD-Karte durchführen und anschließend die dritte Methode nutzen, um das System von der Micro-SD-Karte auf deine M.2 NVMe SSD zu übertragen.  
 
 .. toctree::
     :maxdepth: 1

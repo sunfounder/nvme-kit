@@ -1,36 +1,36 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    Hallo und willkommen in der SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community auf Facebook! Tauche gemeinsam mit anderen Technikbegeisterten noch tiefer in die Welt von Raspberry Pi, Arduino und ESP32 ein.
 
-    **Why Join?**
+    **Warum beitreten?**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **Fachkundige Unterstützung**: Löse Probleme nach dem Kauf sowie technische Herausforderungen mit Unterstützung unserer Community und unseres Teams.
+    - **Lernen & Teilen**: Tausche Tipps und Anleitungen aus, um deine Fähigkeiten weiter auszubauen.
+    - **Exklusive Vorschauen**: Erhalte frühzeitigen Zugriff auf neue Produktankündigungen und exklusive Einblicke.
+    - **Spezielle Rabatte**: Profitiere von exklusiven Rabatten auf unsere neuesten Produkte.
+    - **Festliche Aktionen und Gewinnspiele**: Nimm an Gewinnspielen und saisonalen Aktionen teil.
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 Bereit, gemeinsam mit uns zu entdecken und kreativ zu werden? Klicke auf [|link_sf_facebook|] und tritt noch heute bei!
 
 .. _install_to_nvme_rpi:
 
-Installing the OS on an NVMe SSD
-===================================
-If you are using an NVMe SSD and have an adapter to connect the NVMe SSD to your computer for system installation, you can use the following tutorial for a quick installation.
+Installation des Betriebssystems auf einer NVMe-SSD
+=========================================================
+Wenn du eine NVMe-SSD verwendest und über einen Adapter verfügst, um die SSD für die Systeminstallation mit deinem Computer zu verbinden, kannst du die folgende Anleitung für eine schnelle Installation nutzen.
 
 **Required Components**
 
-* A Personal Computer
-* A NVMe SSD
-* A NVMe to USB Adapter
-* Micro SD Card and Reader
+* Ein Personal Computer
+* Eine NVMe SSD
+* Ein NVMe-zu-USB-Adapter
+* Micro-SD-Karte und Kartenleser
 
 .. _update_bootloader:
 
-1. Update the Bootloader
---------------------------------
+1. Aktualisieren des Bootloaders
+---------------------------------------
 
-First, you need to update the Raspberry Pi 5 bootloader to boot from NVMe before trying USB and then SD Card.
+Zuerst musst du den Bootloader des Raspberry Pi 5 aktualisieren, damit dieser zuerst von NVMe, dann von USB und anschließend von der SD-Karte bootet.
 
 .. .. raw:: html
 
@@ -39,135 +39,135 @@ First, you need to update the Raspberry Pi 5 bootloader to boot from NVMe before
 
 .. note::
 
-    At this step, it is recommended to use a spare Micro SD card. First, write the bootloader to this Micro SD card and then immediately insert it into the Raspberry Pi to enable booting from an NVMe device.
-    
-    Alternatively, you can write the bootloader directly to your NVMe device first, then insert it into the Raspberry Pi to change its boot method. Afterwards, connect the NVMe SSD to a computer to install the operating system, and once the installation is complete, reinsert it back into the Raspberry Pi.
+    Für diesen Schritt wird empfohlen, eine Ersatz-Micro-SD-Karte zu verwenden. Schreibe zunächst den Bootloader auf diese Micro-SD-Karte und setze sie dann direkt in den Raspberry Pi ein, um das Booten von einem NVMe-Gerät zu aktivieren.
 
-#. Insert your spare Micro SD card or NVMe SSD into your computer or laptop using a Reader.
+    Alternativ kannst du den Bootloader auch direkt auf dein NVMe-Laufwerk schreiben. Setze anschließend die NVMe-SSD in den Raspberry Pi ein, um die Boot-Methode zu ändern. Danach kannst du die SSD wieder mit dem Computer verbinden, das Betriebssystem installieren und sie anschließend zurück in den Raspberry Pi einsetzen.
 
-#. Within the |link_rpi_imager|, click **Raspberry Pi Device** and select the **Raspberry Pi 5** model from the dropdown list.
+#. Setze deine Ersatz-Micro-SD-Karte oder NVMe-SSD mithilfe eines Kartenlesers in deinen Computer oder Laptop ein.
+
+#. Öffne im |link_rpi_imager| den Menüpunkt **Raspberry Pi Device** und wähle im Dropdown-Menü das Modell **Raspberry Pi 5** aus.
 
    .. image:: img/os_choose_device_pi5.png
       :width: 90%
 
-#. On the **Operating System** tab, scroll down and select **Misc utility images**.
+#. Gehe im Reiter **Operating System** nach unten und wähle **Misc utility images**.
 
    .. image:: img/nvme_misc.png
       :width: 90%
 
-#. Select **Bootloader (Pi 5 family)**.
+#. Wähle **Bootloader (Pi 5 family)**.
 
    .. image:: img/nvme_bootloader.png
       :width: 90%
-      
 
-#. Select **NVMe/USB Boot** to enable Raspberry Pi 5 to boot from NVMe before trying USB and then SD Card.
+
+#. Wähle **NVMe/USB Boot**, um das Booten des Raspberry Pi 5 von NVMe vor USB und SD-Karte zu ermöglichen.
 
    .. image:: img/nvme_nvme_boot.png
       :width: 90%
-      
 
 
-#. In the **Storage** option, select the appropriate storage device for the installation.
+
+#. Wähle im Abschnitt **Storage** das richtige Speichergerät für die Installation.
 
    .. note::
 
-      Ensure you select the correct storage device. To avoid confusion, disconnect any additional storage devices if multiple ones are connected.
+      Achte darauf, das korrekte Gerät auszuwählen. Um Verwechslungen zu vermeiden, trenne ggf. zusätzliche Speichermedien vom Computer.
 
    .. image:: img/os_choose_sd.png
       :width: 90%
-      
 
-#. Now you can click **NEXT**. If the storage device contains existing data, ensure you back it up to prevent data loss. Proceed by clicking **Yes** if no backup is needed.
+
+#. Klicke nun auf **NEXT**. Wenn sich bereits Daten auf dem Speichermedium befinden, sichere diese zuvor. Klicke auf **Yes**, wenn keine Sicherung erforderlich ist.
 
    .. image:: img/os_continue.png
       :width: 90%
-      
 
-#. Soon, you will be prompted that **NVMe/USB Boot** has been written to your storage device.
+
+#. Kurz darauf erscheint die Meldung, dass **NVMe/USB Boot** erfolgreich auf dein Speichermedium geschrieben wurde.
 
    .. image:: img/nvme_boot_finish.png
       :width: 90%
-      
 
-#. Now, you can insert your Micro SD card or NVMe SSD into the Raspberry Pi. After powering the Raspberry Pi with a Type C adapter, the bootloader from the Micro SD card or NVMe SSD will be written to the Raspberry Pi's EEPROM.
+
+#. Jetzt kannst du deine Micro-SD-Karte oder NVMe-SSD in den Raspberry Pi einsetzen. Nach dem Einschalten mit einem USB-C-Netzteil wird der Bootloader aus dem eingelegten Medium in das EEPROM des Raspberry Pi geschrieben.
 
 .. note::
 
-    Afterward, the Raspberry Pi will boot from NVMe before trying USB and then the SD Card. 
-    
-    Power off the Raspberry Pi and remove the Micro SD card or NVMe SSD.
+    Danach wird der Raspberry Pi zuerst versuchen, von NVMe zu booten, dann von USB und schließlich von der SD-Karte.
+
+    Schalte den Raspberry Pi aus und entferne die Micro-SD-Karte oder NVMe-SSD.
 
 
 2. Install OS to NVMe SSD
 -----------------------------------
 
-Now you can install the operating system on your NVMe SSD.
+Nun kannst du das Betriebssystem auf deiner NVMe-SSD installieren.
 
 
-#. Within the |link_rpi_imager|, click **Raspberry Pi Device** and select the **Raspberry Pi 5** model from the dropdown list.
+#. Öffne im |link_rpi_imager| den Menüpunkt **Raspberry Pi Device** und wähle den **Raspberry Pi 5** aus.
 
    .. image:: img/os_choose_device_pi5.png
       :width: 90%
 
-#. Select **Operating System** and opt for the recommended operating system version.
+#. Wähle **Operating System** und entscheide dich für die empfohlene Version.
 
    .. image:: img/os_choose_os.png
       :width: 90%
-      
 
-#. In the **Storage** option, select the appropriate storage device for the installation.
+
+#. Wähle unter **Storage** die entsprechende NVMe-SSD aus.
 
    .. image:: img/nvme_ssd_storage.png
       :width: 90%
-      
 
-#. Click **NEXT** and then **EDIT SETTINGS** to tailor your OS settings. 
+
+#. Klicke auf **NEXT** und danach auf **EDIT SETTINGS**, um die Systemeinstellungen anzupassen.
 
    .. image:: img/os_enter_setting.png
       :width: 90%
-      
 
-   * Define a **hostname** for your Raspberry Pi. The hostname is your Raspberry Pi's network identifier. You can access your Pi using ``<hostname>.local`` or ``<hostname>.lan``.
-  
+
+   * Lege einen **hostname** für deinen Raspberry Pi fest. Dies ist der Netzwerkname deines Geräts. Du kannst deinen Pi über ``<hostname>.local`` oder ``<hostname>.lan`` erreichen.
+
      .. image:: img/os_set_hostname.png
-         
-   * Create a **Username** and **Password** for the Raspberry Pi's administrator account. Establishing a unique username and password is vital for securing your Raspberry Pi, which lacks a default password.
+
+   * Erstelle einen **Username** und ein **Password** für das Administrator-Konto des Raspberry Pi. Ein individuelles Login ist entscheidend für die Sicherheit, da der Raspberry Pi kein Standardpasswort besitzt.
 
      .. image:: img/os_set_username.png
-         
-   * Configure the wireless LAN by providing your network's **SSID** and **Password**.
+
+   * Konfiguriere das WLAN, indem du die **SSID** und das **Password** deines Netzwerks eingibst.
 
      .. note::
 
-       Set the ``Wireless LAN country`` to the two-letter `ISO/IEC alpha2 code <https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements>`_ corresponding to your location.
+       Stelle sicher, dass das Feld ``Wireless LAN country`` auf den entsprechenden zweistelligen `ISO/IEC alpha2 code <https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements>`_ deines Landes gesetzt ist.
 
      .. image:: img/os_set_wifi.png
-         
-   * To remotely connect to your Raspberry Pi, enable SSH in the Services tab.
 
-     * For **password authentication**, use the username and password from the General tab.
-     * For public-key authentication, choose "Allow public-key authentication only". If you have an RSA key, it will be used. If not, click "Run SSH-keygen" to generate a new key pair.
+   * Um eine Fernverbindung herzustellen, aktiviere SSH im Reiter Services.
+
+     * Für **password authentication** nutze die Zugangsdaten aus dem Reiter General.
+     * Für Public-Key-Authentifizierung wähle „Allow public-key authentication only“. Falls ein RSA-Schlüssel vorhanden ist, wird er verwendet. Andernfalls klicke auf „Run SSH-keygen“, um ein neues Schlüsselpaar zu erzeugen.
 
      .. image:: img/os_enable_ssh.png
-         
-   * The **Options** menu lets you configure Imager's behavior during a write, including playing sound when finished, ejecting media when finished, and enabling telemetry.
+
+   * Im Menü **Options** kannst du das Verhalten des Imager beim Schreiben konfigurieren, z. B. Ton abspielen, Medium nach Fertigstellung auswerfen oder Telemetrie aktivieren.
 
      .. image:: img/os_options.png
 
-#. When you've finished entering OS customisation settings, click **Save** to save your customisation. Then, click **Yes** to apply them when writing the image.
+#. Klicke nach Abschluss der Einstellungen auf **Save** und anschließend auf **Yes**, um die Konfiguration beim Schreiben des Images zu übernehmen.
 
    .. image:: img/os_click_yes.png
       :width: 90%
-      
 
-#. If the NVMe SSD contains existing data, ensure you back it up to prevent data loss. Proceed by clicking **Yes** if no backup is needed.
+
+#. Wenn sich bereits Daten auf der NVMe-SSD befinden, sichere diese zuerst. Klicke auf **Yes**, falls keine Sicherung erforderlich ist.
 
    .. image:: img/nvme_erase.png
       :width: 90%
-      
 
-#. When you see the "Write Successful" popup, your image has been completely written and verified. You're now ready to boot a Raspberry Pi from the NVMe SSD!
+
+#. Sobald das Fenster "Write Successful" erscheint, wurde das Image vollständig geschrieben und überprüft. Dein Raspberry Pi ist nun bereit, direkt von der NVMe-SSD zu booten!
 
    .. image:: img/nvme_install_finish.png
       :width: 90%

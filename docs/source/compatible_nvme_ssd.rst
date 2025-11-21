@@ -1,24 +1,24 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    Hallo, willkommen in der SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community auf Facebook! Tauche gemeinsam mit anderen Enthusiasten tiefer in Raspberry Pi, Arduino und ESP32 ein.
 
-    **Why Join?**
+    **Warum beitreten?**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **Experten-Support**: Löse Probleme nach dem Kauf sowie technische Herausforderungen mit Unterstützung unserer Community und unseres Teams.
+    - **Lernen & Teilen**: Tausche Tipps und Anleitungen aus, um deine Fähigkeiten weiter auszubauen.
+    - **Exklusive Vorschauen**: Erhalte frühzeitigen Zugriff auf neue Produktankündigungen und exklusive Einblicke.
+    - **Spezielle Rabatte**: Profitiere von exklusiven Rabatten auf unsere neuesten Produkte.
+    - **Festliche Aktionen und Gewinnspiele**: Nimm an Gewinnspielen und saisonalen Aktionen teil.
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 Bereit, gemeinsam mit uns zu entdecken und kreativ zu werden? Klicke auf [|link_sf_facebook|] und tritt noch heute bei!
 
 
 .. _compatible_nvme_ssds:
 
-Compatible NVMe SSDs
+Kompatible NVMe-SSDs
 ========================
 
-Compatible NVMe SSDs
+Kompatible NVMe-SSDs
 ---------------------------
 
 * ADATA Legend 700
@@ -65,16 +65,16 @@ Compatible NVMe SSDs
 * Western Digital SN570
 * Western Digital SN530
 * Western Digital Black SN750 SE
-* Western Digital Blue SN550 series (If you know how to install latest rpi-eeprom-updates, pieeprom-2024-01-24.bin fixed the Western Digital Blue SN550 nvme boot issue Refer to https://forums.raspberrypi.com/viewtopic.php?t=364327.)
+* Western Digital Blue SN550 series (Wenn du weißt, wie man die neuesten rpi-eeprom-updates installiert – pieeprom-2024-01-24.bin behebt das Western Digital Blue SN550 NVMe-Bootproblem. Siehe https://forums.raspberrypi.com/viewtopic.php?t=364327.)
 
 * XPG GAMMIX S70 BLADE
 * XPG SX8200 Pro
 
 
-Uncompatible NVMe SSD
+Nicht kompatible NVMe-SSDs
 --------------------------
 
-We recommend avoiding the following NVMe SSD drives which is equipped with a Phison controller due to their proven incompatibility:
+Wir empfehlen, die folgenden NVMe-SSDs zu vermeiden, die mit einem Phison-Controller ausgestattet sind, da ihre Inkompatibilität nachgewiesen wurde:
 
 * Western Digital SN740
 * Western Digital Black SN770
@@ -87,4 +87,4 @@ We recommend avoiding the following NVMe SSD drives which is equipped with a Ph
 * Samsung PM991
 * Kingston OM8SEP4256Q-A0
 * Transcend 110Q (TS500GMTE110Q)
-* Other NVMe SSD drivers equipped with the same Phison controller
+* Andere NVMe-SSDs, die denselben Phison-Controller verwenden

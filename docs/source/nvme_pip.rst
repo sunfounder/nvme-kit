@@ -1,17 +1,17 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    Hallo und herzlich willkommen in der SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community auf Facebook! Vertiefe dein Wissen über Raspberry Pi, Arduino und ESP32 gemeinsam mit anderen Technikbegeisterten.
 
-    **Why Join?**
+    **Warum beitreten?**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **Expertenunterstützung**: Löse Probleme nach dem Kauf sowie technische Herausforderungen mit Unterstützung unserer Community und unseres Teams.
+    - **Lernen & Austauschen**: Tausche Tipps und Anleitungen aus, um deine Fähigkeiten weiter auszubauen.
+    - **Exklusive Vorschauen**: Erhalte frühzeitigen Zugriff auf neue Produktankündigungen und exklusive Einblicke.
+    - **Spezielle Rabatte**: Profitiere von exklusiven Preisnachlässen auf unsere neuesten Produkte.
+    - **Festliche Aktionen und Gewinnspiele**: Nimm an Gewinnspielen und saisonalen Promotions teil.
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
-    
+    👉 Bereit, gemeinsam mit uns Neues zu entdecken und kreativ zu werden? Klicke auf [|link_sf_facebook|] und tritt noch heute bei!
+
 General NVMe PIP
 ===============================================
 
@@ -19,49 +19,49 @@ General NVMe PIP
 ..     :align: center
 
 
-The **General NVMe PIP** allows you to connect an M.2 NVMe SSD to the Raspberry Pi 5's PCIe interface.
+Der **General NVMe PIP** ermöglicht es dir, eine M.2-NVMe-SSD an die PCIe-Schnittstelle des Raspberry Pi 5 anzuschließen.
 
-The NVMe Kit integrates a PCIe Gen 2 switch with an M.2 M-key PCIe slot supporting 2230, 2242, 2260, and 2280 sizes, allowing the installation of NVMe Gen2 SSDs or AI accelerators.
+Das NVMe Kit integriert einen PCIe-Gen-2-Switch mit einem M.2-M-Key-PCIe-Slot, der die Größen 2230, 2242, 2260 und 2280 unterstützt und die Installation von NVMe-Gen2-SSDs oder AI-Beschleunigern ermöglicht.
 
-This compact module is only slightly larger than the SSD itself. It can be mounted either on top of or beside the Raspberry Pi, occupying minimal space and remaining compatible with the installation of the active cooler.
+Dieses kompakte Modul ist nur geringfügig größer als die SSD selbst. Es kann entweder oben auf oder seitlich neben dem Raspberry Pi montiert werden, wobei es nur wenig Platz einnimmt und vollständig mit dem aktiven Kühler kompatibel bleibt.
 
-.. note:: It is recommended to use the official 27W power supply for the Raspberry Pi 5 when using it with either Dual NVMe Raft or General NVMe PIP, to ensure sufficient and stable power delivery. Using unofficial, underpowered, or non-compliant power adapters may result in SSDs failing to operate properly.
+.. note:: Es wird empfohlen, das offizielle 27-W-Netzteil für den Raspberry Pi 5 zu verwenden, sowohl mit dem Dual NVMe Raft als auch mit dem General NVMe PIP, um eine stabile und ausreichende Stromversorgung sicherzustellen. Die Verwendung inoffizieller, zu schwacher oder nicht konformer Netzteile kann dazu führen, dass SSDs nicht ordnungsgemäß funktionieren.
 
-.. warning:: Never hot-plug NVMe SSDs as it may result in damage to your devices.
+.. warning:: Schließe NVMe-SSDs niemals im laufenden Betrieb an oder ab, da dies zu Schäden an deinen Geräten führen kann.
 
 -------------------------------------------------
 
-**Features**
+**Funktionen**
 
-- Single-channel PCIe 2.0 interface with a peak transfer rate of up to 500 MB/s
-- Supports M.2 NVMe SSDs using the M-Key connector; compatible with sizes 2230, 2242, 2260, and 2280
-- Provides up to 3A current output for connected M.2 devices
-- Since the Raspberry Pi's PCIe interface provides only 1A (5W), an external 5V power source is recommended when higher power (up to 10W) is required
-- Mounts on top or beside the Raspberry Pi, fully compatible with the active cooler
-- Includes two custom FPC cables for flexible mounting options
-- Features two status LEDs: STA indicates device activity, and PWR shows power status
+- Einzelkanal-PCIe-2.0-Schnittstelle mit einer maximalen Übertragungsrate von bis zu 500 MB/s
+- Unterstützt M.2-NVMe-SSDs mit M-Key-Anschluss; kompatibel mit den Größen 2230, 2242, 2260 und 2280
+- Bietet bis zu 3 A Stromausgabe für angeschlossene M.2-Geräte
+- Da die PCIe-Schnittstelle des Raspberry Pi nur 1 A (5 W) bereitstellt, wird bei höherem Leistungsbedarf (bis zu 10 W) eine externe 5-V-Stromversorgung empfohlen
+- Montage oben auf oder neben dem Raspberry Pi, vollständig kompatibel mit dem aktiven Kühler
+- Enthält zwei speziell angefertigte FPC-Kabel für flexible Montagemöglichkeiten
+- Verfügt über zwei Status-LEDs: STA zeigt die Geräteaktivität an, PWR zeigt den Stromstatus an
 
 
 -----------------------------------------------------------------------
 
-**Hardware Overview**
+**Hardwareübersicht**
 
 
 .. image:: img/O0929V10-B1.png
     :align: center
 
 
-* **PCIe Port**: Connects to the Raspberry Pi via an FPC cable to transfer PCIe signals between the board and the Pi.
-* **Extra Power Input**: Provides additional 5V input when higher power is needed for NVMe SSDs. Useful when the Pi’s PCIe interface cannot supply enough current.
-* **Power Indicator**: Indicates whether the board is receiving power. If off, check the PCIe cable or external power.
-* **Force Enable**: Forces the 3.3V power supply to turn on regardless of PCIe signal. Use this jumper if the system doesn't provide the power-enable signal.
-* **NVMe SSD Slot**: Accepts M.2 NVMe SSDs (M-Key), compatible with 2230, 2242, 2260, and 2280 form factors.
-* **STA Indicator**: Indicates the activity status of each NVMe SSD slot. Blinks during data transfer or device activity.
+* **PCIe Port**: Verbindet das Modul über ein FPC-Kabel mit dem Raspberry Pi, um PCIe-Signale zwischen Board und Pi zu übertragen.
+* **Extra Power Input**: Liefert zusätzliche 5 V, wenn NVMe-SSDs mehr Leistung benötigen. Nützlich, wenn die PCIe-Schnittstelle des Pi nicht genügend Strom bereitstellt.
+* **Power Indicator**: Zeigt an, ob das Board mit Strom versorgt wird. Falls aus, überprüfe das PCIe-Kabel oder die externe Stromversorgung.
+* **Force Enable**: Erzwingt das Einschalten der 3,3-V-Stromversorgung unabhängig vom PCIe-Signal. Nutze diesen Jumper, wenn das System kein Power-Enable-Signal liefert.
+* **NVMe SSD Slot**: Unterstützt M.2-NVMe-SSDs (M-Key), kompatibel mit den Formfaktoren 2230, 2242, 2260 und 2280.
+* **STA Indicator**: Zeigt die Aktivität des NVMe-SSD-Slots an. Blinkt bei Datenübertragung oder Geräteaktivität.
 
 
 
 -------------------------------------------------
 
-**Assembly Instructions**
+**Montageanleitung**
 
 * :download:`[PDF]Component List and Assembly of General NVMe PIP </_static/pdf/Z0318V10-general_nvme_pip.pdf>`

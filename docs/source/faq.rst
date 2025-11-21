@@ -1,232 +1,231 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    Hallo und herzlich willkommen in der SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community auf Facebook! Vertiefe dein Wissen über Raspberry Pi, Arduino und ESP32 gemeinsam mit anderen Technikbegeisterten.
 
-    **Why Join?**
+    **Warum beitreten?**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **Experten-Support**: Löse Probleme nach dem Kauf sowie technische Herausforderungen mit Unterstützung unserer Community und unseres Teams.
+    - **Lernen & Teilen**: Tausche Tipps und Anleitungen aus, um deine Fähigkeiten weiter auszubauen.
+    - **Exklusive Vorschauen**: Erhalte frühzeitigen Zugriff auf neue Produktankündigungen und exklusive Einblicke.
+    - **Spezielle Rabatte**: Profitiere von exklusiven Rabatten auf unsere neuesten Produkte.
+    - **Festliche Aktionen und Gewinnspiele**: Nimm an Gewinnspielen und saisonalen Aktionen teil.
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 Bereit, gemeinsam mit uns Neues zu entdecken und kreativ zu werden? Klicke auf [|link_sf_facebook|] und tritt noch heute bei!
 
 
 
-=====================
-FAQ - NVMe Kit Series
-=====================
+======================
+FAQ – NVMe Kit Serie
+======================
 
-This section answers common questions about the **SunFounder NVMe Kit Series**, including
-both **Dual NVMe Raft** and **General NVMe PIP**.
+Dieser Abschnitt beantwortet häufig gestellte Fragen zur **SunFounder NVMe Kit Serie**, einschließlich
+sowohl **Dual NVMe Raft** als auch **General NVMe PIP**.
 
-If you're unsure which kit you own, see :ref:`identify_model`.
+Wenn du nicht sicher bist, welches Kit du besitzt, siehe :ref:`identify_model`.
 
 .. contents::
    :local:
    :depth: 2
    :backlinks: none
 
-General Questions
-=================
+Allgemeine Fragen
+====================
 
-Q1. How to identify my NVMe Kit?
+Q1. Wie identifiziere ich mein NVMe Kit?
 --------------------------------------------------------
 
-The **Dual NVMe Raft** supports two NVMe SSDs, while the **General NVMe PIP** supports only one.
-If your board has two M.2 slots and a larger form factor, it is the Dual NVMe Raft.
+Das **Dual NVMe Raft** unterstützt zwei NVMe-SSDs, während das **General NVMe PIP** nur eine SSD unterstützt.
+Wenn dein Board zwei M.2-Steckplätze und eine größere Bauform besitzt, handelt es sich um das Dual NVMe Raft.
 
-Q2. My PWR LED is off, what should I check?
+Q2. Meine PWR-LED leuchtet nicht – was sollte ich überprüfen?
 -------------------------------------------------------------------
-1. Ensure the FPC (PCIe) cable is properly connected and oriented.  
-2. Use the official **27 W Raspberry Pi 5 power supply** — underpowered adapters may cause the LED to remain off.  
-3. Check whether the board’s **FORCE EN** jumper is correctly set.  
-4. If the LED still stays off, try providing external 5 V power.
+1. Stelle sicher, dass das FPC-(PCIe-)Kabel korrekt angeschlossen und richtig ausgerichtet ist.  
+2. Verwende das offizielle **27-W-Netzteil für den Raspberry Pi 5** — zu schwache Netzteile können dazu führen, dass die LED aus bleibt.  
+3. Prüfe, ob der **FORCE EN**-Jumper richtig gesetzt ist.  
+4. Wenn die LED weiterhin aus bleibt, versuche eine externe 5-V-Stromversorgung anzuschließen.
 
-Q3. The SSD is not detected by the system.
+Q3. Die SSD wird vom System nicht erkannt.
 -----------------------------------------------------------------
-Check the following:
+Prüfe Folgendes:
 
-- Run ``dmesg | grep pcie`` to verify PCIe initialization.  
-- Run ``lspci`` and ``ls /dev/nvme*`` to see if the SSD appears.  
-- Ensure ``dtparam=pciex1`` or ``dtparam=nvme`` is added to ``/boot/firmware/config.txt``.  
-- Try reseating or swapping the SSD or the cable.
+- Führe ``dmesg | grep pcie`` aus, um die PCIe-Initialisierung zu überprüfen.  
+- Führe ``lspci`` und ``ls /dev/nvme*`` aus, um zu sehen, ob die SSD erscheint.  
+- Stelle sicher, dass ``dtparam=pciex1`` oder ``dtparam=nvme`` in ``/boot/firmware/config.txt`` eingetragen ist.  
+- Setze die SSD oder das Kabel erneut ein bzw. tausche sie testweise aus.
 
-Q4. Raspberry Pi cannot boot from NVMe SSD.
+Q4. Der Raspberry Pi kann nicht von der NVMe-SSD booten.
 -------------------------------------------------------------------
 
-- Confirm you’ve **updated the bootloader** to NVMe/USB mode.  
-- Ensure EEPROM boot order is set to PCIe first.  
-- Verify ``dtparam=pciex1_no_l0s=on`` is enabled.  
-- Make sure the NVMe SSD has a valid OS image (see :ref:`install_raspberry_os`).
+- Stelle sicher, dass du den **Bootloader auf NVMe/USB-Modus aktualisiert** hast.  
+- Prüfe, ob die EEPROM-Bootreihenfolge auf PCIe zuerst gesetzt ist.  
+- Verifiziere, dass ``dtparam=pciex1_no_l0s=on`` aktiviert ist.  
+- Stelle sicher, dass die NVMe-SSD ein gültiges Betriebssystem-Image enthält (siehe :ref:`install_raspberry_os`).
 
-Q5. What is the “FORCE ENABLE” jumper?
+Q5. Was ist der „FORCE ENABLE“-Jumper?
 --------------------------------------------------------------
-The FORCE EN jumper (J4) manually enables the 3.3 V rail for NVMe SSDs when
-the PCIe power signal isn’t provided.  
-Use it only when the SSD isn’t powering on automatically.
+Der FORCE-EN-Jumper (J4) aktiviert die 3,3-V-Versorgung der NVMe-SSDs manuell, wenn das PCIe-Power-Signal nicht anliegt.  
+Nutze ihn nur, wenn sich die SSD nicht automatisch einschaltet.
 
-Q6. Can I use a longer FPC cable?
+Q6. Kann ich ein längeres FPC-Kabel verwenden?
 ---------------------------------------------------------
-Not recommended. The included cable is tuned for signal integrity.
-Longer cables may cause instability or detection failure.
+Nicht empfohlen. Das beiliegende Kabel ist auf Signalqualität abgestimmt.
+Längere Kabel können zu Instabilität oder Erkennungsfehlern führen.
 
-Q7. Why is my SSD extremely hot?
+Q7. Warum wird meine SSD sehr heiß?
 --------------------------------------------------------
-NVMe SSDs can reach high temperatures under load.
+NVMe-SSDs können unter Last hohe Temperaturen erreichen.
 
-- Ensure proper airflow or active cooling.  
-- Avoid enclosing the Raspberry Pi and NVMe board in sealed cases.  
-- Some SSDs throttle performance above 70 °C; this is normal.
+- Sorge für ausreichenden Luftstrom oder aktive Kühlung.  
+- Vermeide geschlossene Gehäuse für Raspberry Pi und NVMe-Board.  
+- Manche SSDs drosseln ihre Leistung über 70 °C; das ist normal.
 
-Q8. The SSD appears but cannot be formatted.
+Q8. Die SSD wird erkannt, lässt sich aber nicht formatieren.
 -------------------------------------------------------------------
-If the SSD shows up in ``lsblk`` but cannot be formatted:
+Wenn die SSD in ``lsblk`` sichtbar ist, aber nicht formatiert werden kann:
 
-- Make sure it’s not mounted.  
-- Use ``sudo fdisk /dev/nvme0n1`` to delete old partitions.  
-- Then re-format with ``mkfs.ext4 /dev/nvme0n1p1``.
+- Stelle sicher, dass sie nicht eingehängt (gemountet) ist.  
+- Nutze ``sudo fdisk /dev/nvme0n1``, um alte Partitionen zu löschen.  
+- Formatiere anschließend mit ``mkfs.ext4 /dev/nvme0n1p1``.
 
-Q9. Power LED flickers or NVMe disconnects under load.
+Q9. Die Power-LED flackert oder NVMe trennt sich unter Last.
 ------------------------------------------------------------------------------
-This usually indicates **insufficient power**.  
+Das deutet meist auf **unzureichende Stromversorgung** hin.
 
-- Use a genuine 27 W Raspberry Pi power supply.  
-- Avoid powering other peripherals from the same USB port.  
-- Consider using the board’s external 5 V input.
+- Verwende ein originales 27-W-Raspberry-Pi-Netzteil.  
+- Vermeide zusätzliche Verbraucher an denselben USB-Ports.  
+- Nutze ggf. den externen 5-V-Eingang des Boards.
 
-Q10. PCIe or NVMe not initializing after config changes.
+Q10. PCIe oder NVMe initialisiert nach Änderungen nicht.
 --------------------------------------------------------------------------------
-If ``dmesg`` shows PCIe errors:
+Wenn ``dmesg`` PCIe-Fehler zeigt:
 
-- Double-check ``/boot/firmware/config.txt`` syntax.  
-- Remove extra spaces or duplicate ``dtparam`` lines.  
-- Reset the bootloader using a Micro SD recovery image if needed.
+- Überprüfe die Syntax in ``/boot/firmware/config.txt``.  
+- Entferne doppelte oder fehlerhafte ``dtparam``-Einträge.  
+- Setze den Bootloader bei Bedarf mit einem Micro-SD-Recovery-Image zurück.
 
-Q11. Is it safe to update Raspberry Pi OS?
+Q11. Ist es sicher, Raspberry Pi OS zu aktualisieren?
 -----------------------------------------------------------------
-Yes. Updates are recommended, but always back up data first.  
-If boot fails after an update, re-flash the bootloader using Raspberry Pi Imager.
+Ja. Updates werden empfohlen, aber sichere vorher deine Daten.  
+Bei Bootproblemen nach einem Update: Bootloader mit Raspberry Pi Imager neu flashen.
 
-Q12. Can I copy my existing OS to an NVMe SSD?
+Q12. Kann ich mein bestehendes OS auf eine NVMe-SSD kopieren?
 ----------------------------------------------------------------------
 
-Yes. Use **SD Card Copier** in Raspberry Pi OS to duplicate your Micro SD card to the NVMe drive.  
-See :ref:`copy_sd_to_nvme_rpi`.
+Ja. Nutze den **SD Card Copier** in Raspberry Pi OS, um deine Micro-SD-Karte auf die NVMe-SSD zu duplizieren.  
+Siehe :ref:`copy_sd_to_nvme_rpi`.
 
-Q13. OpenMediaVault (OMV) cannot detect my disks.
+Q13. OpenMediaVault (OMV) erkennt meine Laufwerke nicht.
 -------------------------------------------------------------------------
 
-- Verify you installed **Raspberry Pi OS Lite**, not the Desktop version.  
-- Ensure the SSD is properly mounted and formatted (ext4).  
-- Run ``lsblk`` to confirm detection before starting OMV.
+- Stelle sicher, dass du **Raspberry Pi OS Lite** installiert hast, nicht die Desktop-Version.  
+- Prüfe, ob die SSD korrekt eingehängt und als ext4 formatiert ist.  
+- Führe ``lsblk`` aus, um die Erkennung vor dem Start von OMV sicherzustellen.
 
-Q14. I get “500 – Internal Server Error” in OMV when setting RAID.
+Q14. Ich erhalte „500 – Internal Server Error“ in OMV beim Einrichten von RAID.
 --------------------------------------------------------------------------------
-Restart the OMV service:
+Starte den OMV-Dienst neu:
 
 .. code-block:: bash
-   
+
    sudo systemctl restart openmediavault
 
-and retry.  Ensure at least two drives are present for RAID 0/1.
+und versuche es erneut. Stelle sicher, dass mindestens zwei Laufwerke für RAID 0/1 vorhanden sind.
 
-Dual NVMe Raft Specific
-=======================
+Dual NVMe Raft – Spezifische Fragen
+=======================================
 
-Q15. Does the Dual NVMe Raft require driver installation?
+Q15. Benötigt das Dual NVMe Raft eine Treiberinstallation?
 --------------------------------------------------------------------------------
-No. Raspberry Pi OS Bookworm and most Linux kernels support PCIe NVMe natively.
+Nein. Raspberry Pi OS Bookworm und die meisten Linux-Kernel unterstützen PCIe-NVMe nativ.
 
-Q16. Does it support PCIe Gen 3 or higher drives?
+Q16. Werden PCIe-Gen-3-(oder höher)-SSDs unterstützt?
 -------------------------------------------------------------------------
-Yes, but all devices operate at **PCIe Gen 2** speeds due to Raspberry Pi 5 limitations.
+Ja, aber alle Geräte laufen mit **PCIe Gen 2**-Geschwindigkeit aufgrund der Raspberry-Pi-5-Hardware.
 
-Q17. Can I install only one NVMe SSD?
+Q17. Kann ich nur eine NVMe-SSD installieren?
 ------------------------------------------------------------
-Yes. It works with one or two drives installed.
+Ja, das Board funktioniert mit einer oder zwei SSDs.
 
-Q18. Will using both slots reduce performance?
+Q18. Reduziert die Nutzung beider Steckplätze die Leistung?
 ----------------------------------------------------------------------
-Slightly. Both drives share the same PCIe 2.0 lane, so bandwidth is divided during simultaneous transfers.
+Etwas. Beide Laufwerke teilen sich dieselbe PCIe-2.0-Lane, weshalb die Bandbreite bei gleichzeitigen Transfers aufgeteilt wird.
 
-Q19. Can I use one slot for an AI accelerator and the other for storage?
+Q19. Kann ich einen KI-Beschleuniger und eine SSD gleichzeitig nutzen?
 --------------------------------------------------------------------------------------
-Yes. You can combine an **AI accelerator (like Hailo)** in one slot and an NVMe SSD in the other.
+Ja. Du kannst einen **AI-Beschleuniger (z. B. Hailo)** im einen Slot und eine NVMe-SSD im anderen Slot verwenden.
 
-General NVMe PIP Specific
-=========================
+General NVMe PIP – Spezifische Fragen
+===========================================
 
-Q20. Does the NVMe PIP support hot swapping?
+Q20. Unterstützt das NVMe PIP Hot-Swapping?
 --------------------------------------------------------------------
-No. PCIe on Raspberry Pi 5 does **not** support hot plug.  
-Always power off before inserting or removing SSDs.
+Nein. PCIe auf dem Raspberry Pi 5 unterstützt **kein** Hot-Plug.  
+Schalte das Gerät immer aus, bevor du SSDs einsteckst oder entfernst.
 
-Q21. Can I mount the PIP both above and beside the Pi?
+Q21. Kann das PIP oberhalb oder seitlich am Pi montiert werden?
 ------------------------------------------------------------------------------
-Yes. It supports **dual mounting** (top or side) using the included standoffs and FPC cables.  
-Ensure the cable isn’t twisted or bent sharply.
+Ja. Es unterstützt **zwei Montagepositionen** (oben oder seitlich) mithilfe der beiliegenden Abstandshalter und FPC-Kabel.  
+Achte darauf, dass das Kabel nicht verdreht oder zu stark geknickt wird.
 
-Q22. Does the NVMe PIP need external power?
+Q22. Benötigt das NVMe PIP eine externe Stromversorgung?
 -------------------------------------------------------------------
-Normally no, but high-power SSDs (> 5 W) may require connecting the 2-pin external 5 V input.
+In der Regel nicht, aber leistungshungrige SSDs (> 5 W) benötigen möglicherweise den 2-Pin-5-V-Eingang.
 
-Compatibility and Other Topics
-==============================
+Kompatibilität und weitere Themen
+======================================
 
-Q23. Which SSDs are compatible?
+Q23. Welche SSDs sind kompatibel?
 -----------------------------------------------------------
-See :ref:`compatible_nvme_ssds` for the tested list.  
-Avoid models using **Phison controllers** (e.g. WD SN770, Corsair MP600).
+Siehe :ref:`compatible_nvme_ssds` für eine getestete Liste.  
+Vermeide Modelle mit **Phison-Controllern** (z. B. WD SN770, Corsair MP600).
 
-Q24. Why can’t I boot with a Western Digital Blue SN550 SSD?
+Q24. Warum kann ich nicht mit einer Western Digital Blue SN550 booten?
 ------------------------------------------------------------------------------------
-Older bootloaders cannot recognize this drive.  
-Install the latest ``pieeprom-2024-01-24.bin`` via ``sudo rpi-eeprom-update``.
+Ältere Bootloader erkennen dieses Laufwerk nicht.  
+Installiere das neueste ``pieeprom-2024-01-24.bin`` über ``sudo rpi-eeprom-update``.
 
-Q25. Compatibility between AI Kit, AI HAT+, and NVMe modules
+Q25. Kompatibilität zwischen AI Kit, AI HAT+ und NVMe-Modulen
 -------------------------------------------------------------------------------------
-The **Raspberry Pi AI Kit** and the **AI HAT+** are both *official* Raspberry Pi products, but they differ in design:
+Das **Raspberry Pi AI Kit** und das **AI HAT+** sind beide *offizielle Raspberry-Pi-Produkte*, unterscheiden sich jedoch im Design:
 
-- **Raspberry Pi AI Kit** includes a **M.2 HAT+** carrier and a **detachable Hailo-8L M.2 module (2242, M-Key)**.  
+- **Raspberry Pi AI Kit** enthält ein **M.2 HAT+**-Trägerboard und ein **abnehmbares Hailo-8L-M.2-Modul (2242, M-Key)**.  
 
-   The AI module is pre-installed on the HAT+ and can be removed.  
-   This M.2 module can be **installed directly into the General NVMe PIP** (M-Key slot) if desired.  
-   When doing so, ensure adequate cooling and power delivery.
+   Das KI-Modul ist vormontiert und kann entfernt werden.  
+   Dieses M.2-Modul kann **direkt im General NVMe PIP** (M-Key-Slot) installiert werden.  
+   Achte dabei auf ausreichende Kühlung und stabile Stromversorgung.
 
    .. image::  img/output2.jpg
       :width: 400
 
-- **Raspberry Pi AI HAT+** is an *integrated board* with a built-in Hailo accelerator chip (Hailo-8L 13 TOPS or Hailo-8 26 TOPS).  
+- **Raspberry Pi AI HAT+** ist ein *integriertes Board* mit fest verlötetem Hailo-Beschleunigerchip (Hailo-8L 13 TOPS oder Hailo-8 26 TOPS).  
 
-   Its accelerator is soldered onto the PCB and **cannot be detached or used with NVMe boards**.  
-   It also occupies the Pi 5’s PCIe interface, meaning it **cannot be used simultaneously** with any NVMe expansion.
+   Der Beschleuniger ist nicht entfernbar und **nicht** mit NVMe-Boards kompatibel.  
+   Außerdem belegt er die PCIe-Schnittstelle des Pi 5, sodass **keine gleichzeitige Nutzung mit NVMe-Erweiterungen möglich ist**.
 
    .. image::  img/output3.png
       :width: 400
 
 .. note::
-   When moving the Hailo module from the AI Kit to the NVMe PIP:
+   Wenn du das Hailo-Modul vom AI Kit auf das NVMe PIP überträgst:
 
-   - Verify form factor (M.2 2242, M-Key) and standoff alignment.  
-   - Provide sufficient cooling (the Hailo module can reach > 70 °C under load).  
-   - Use the official Raspberry Pi AI Kit SDK and Hailo driver stack for software setup.
+   - Prüfe Formfaktor (M.2 2242, M-Key) und Ausrichtung der Abstandshalter.  
+   - Stelle ausreichende Kühlung sicher (Hailo-Module können unter Last > 70 °C erreichen).  
+   - Verwende das offizielle Raspberry-Pi-AI-Kit-SDK und den Hailo-Treiberstack.
 
-Q26. Is RAID 0/1 supported on Raspberry Pi?
+Q26. Unterstützt der Raspberry Pi RAID 0/1?
 -------------------------------------------------------------------
-Yes, using **software RAID** (via OpenMediaVault).  
-RAID 0 = performance, RAID 1 = redundancy.
+Ja, über **Software-RAID** (z. B. mit OpenMediaVault).  
+RAID 0 = Leistung, RAID 1 = Redundanz.
 
-Q27. My NVMe SSD disappears after reboot.
------------------------------------------------------------------
-Possible causes:
+Q27. Meine NVMe-SSD verschwindet nach einem Neustart.
+---------------------------------------------------------------
+Mögliche Ursachen:
 
-- PCIe not initialized at boot (check ``config.txt``).  
-- Power supply insufficient.  
-- SSD requires more than 3 A startup current.
+- PCIe initialisiert beim Boot nicht (siehe ``config.txt``).  
+- Unzureichende Stromversorgung.  
+- SSD benötigt mehr als 3 A Anlaufstrom.
 
-Q28. Where can I get help or share feedback?
+Q28. Wo erhalte ich Hilfe oder kann Feedback teilen?
 --------------------------------------------------------------------
-Join our official **SunFounder Raspberry Pi Community** on Facebook for troubleshooting and discussion.
+Tritt unserer offiziellen **SunFounder Raspberry Pi Community** auf Facebook bei, um Unterstützung zu erhalten und Erfahrungen auszutauschen.
 

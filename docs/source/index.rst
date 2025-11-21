@@ -1,16 +1,16 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    Hallo und herzlich willkommen in der SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community auf Facebook! Vertiefe dein Wissen über Raspberry Pi, Arduino und ESP32 gemeinsam mit anderen Technikbegeisterten.
 
-    **Why Join?**
+    **Warum beitreten?**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **Expertenunterstützung**: Löse Probleme nach dem Kauf sowie technische Herausforderungen mit Unterstützung unserer Community und unseres Teams.
+    - **Lernen & Austauschen**: Tausche Tipps und Anleitungen aus, um deine Fähigkeiten weiter auszubauen.
+    - **Exklusive Vorschauen**: Erhalte frühzeitigen Zugriff auf neue Produktankündigungen und exklusive Einblicke.
+    - **Spezielle Rabatte**: Profitiere von exklusiven Preisnachlässen auf unsere neuesten Produkte.
+    - **Festliche Aktionen und Gewinnspiele**: Nimm an Gewinnspielen und saisonalen Promotions teil.
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 Bereit, gemeinsam mit uns Neues zu entdecken und kreativ zu werden? Klicke auf [|link_sf_facebook|] und tritt noch heute bei!
 
 
 .. _identify_model:
@@ -18,15 +18,15 @@
 SunFounder NVMe Kit Series
 =====================================
 
-The NVMe Kit Series is a hardware kit for Raspberry Pi, which can be used to read and write NVMe SSDs. It is compatible with Raspberry Pi 5.
+Die NVMe Kit Series ist ein Hardware-Kit für den Raspberry Pi, das zum Lesen und Schreiben von NVMe-SSDs verwendet werden kann. Es ist vollständig kompatibel mit dem Raspberry Pi 5.
 
-We have two kits, one is **Dual NVMe Raft**, the other is **General NVMe PIP**. The difference between the two kits is that the **Dual NVMe Raft** has two NVMe SSD slots, and the **General NVMe PIP** has one NVMe SSD slot. 
+Wir bieten zwei Kits an: eines ist das **Dual NVMe Raft**, das andere das **General NVMe PIP**. Der Unterschied zwischen beiden besteht darin, dass das **Dual NVMe Raft** über zwei NVMe-SSD-Steckplätze verfügt, während das **General NVMe PIP** einen NVMe-SSD-Steckplatz besitzt.
 
-.. note:: It is recommended to use the official 27W power supply for the Raspberry Pi 5 when using it with either Dual NVMe Raft or General NVMe PIP, to ensure sufficient and stable power delivery. Using unofficial, underpowered, or non-compliant power adapters may result in SSDs failing to operate properly.
+.. note:: Es wird empfohlen, das offizielle 27-W-Netzteil für den Raspberry Pi 5 zu verwenden – sowohl mit dem Dual NVMe Raft als auch mit dem General NVMe PIP –, um eine ausreichende und stabile Stromversorgung sicherzustellen. Die Verwendung von inoffiziellen, leistungsschwachen oder nicht normgerechten Netzteilen kann dazu führen, dass SSDs nicht richtig funktionieren.
 
-.. warning:: Never hot-plug NVMe SSDs as it may result in damage to your devices.
+.. warning:: NVMe-SSDs dürfen niemals im laufenden Betrieb ein- oder ausgesteckt werden, da dies zu Schäden an den Geräten führen kann.
 
-Continue to read the documentation to learn how to use them.
+Lies die Dokumentation weiter, um zu erfahren, wie du die Kits verwendest.
 
 
 
@@ -58,9 +58,9 @@ Continue to read the documentation to learn how to use them.
    faq
 
 
-**Copyright Notice**
+**Urheberrechtshinweis**
 
-All contents including but not limited to texts, images, and code in this manual are owned by the SunFounder Company. You should only use it for personal study,investigation, enjoyment, or other non-commercial or nonprofit purposes, under therelated regulations and copyrights laws, without infringing the legal rights of the author and relevant right holders. For any individual or organization that uses these for commercial profit without permission, the Company reserves the right to take legal action.
+Alle Inhalte dieses Handbuchs, einschließlich – aber nicht beschränkt auf – Texte, Bilder und Code, sind Eigentum der SunFounder Company. Sie dürfen ausschließlich für persönliche Lern-, Forschungs-, Hobby- oder andere nicht-kommerzielle bzw. gemeinnützige Zwecke genutzt werden, im Rahmen der geltenden Gesetze und Urheberrechte, ohne die Rechte des Autors oder anderer Rechtsinhaber zu verletzen. Jede Person oder Organisation, die diese Inhalte ohne Genehmigung zu kommerziellen Zwecken nutzt, muss damit rechnen, dass das Unternehmen rechtliche Schritte einleitet.
 
 
 
