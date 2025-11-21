@@ -1,36 +1,36 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    こんにちは、Facebook の SunFounder Raspberry Pi & Arduino & ESP32 愛好家コミュニティへようこそ！Raspberry Pi、Arduino、ESP32 の世界を、同じ志を持つ仲間たちと一緒により深く楽しみましょう。
 
-    **Why Join?**
+    **参加する理由は？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **専門サポート** ：コミュニティとサポートチームによるアフターサービスや技術的な問題解決が受けられます。
+    - **学ぶ＆共有する** ：スキル向上につながるヒントやチュートリアルを共有できます。
+    - **先行プレビュー** ：新製品発表や先行プレビューをいち早くチェックできます。
+    - **特別割引** ：最新製品を対象とした特別割引をお楽しみいただけます。
+    - **季節イベント＆プレゼント企画** ：キャンペーンやプレゼント企画に参加できます。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 一緒に学び、創造を楽しむ準備はできましたか？[|link_sf_facebook|] をクリックして今すぐ参加しましょう！
 
 .. _install_to_nvme_rpi:
 
-Installing the OS on an NVMe SSD
+NVMe SSD への OS インストール
 ===================================
-If you are using an NVMe SSD and have an adapter to connect the NVMe SSD to your computer for system installation, you can use the following tutorial for a quick installation.
+NVMe SSD をお使いで、PC に NVMe SSD を接続するアダプターがある場合は、以下のチュートリアルを利用して迅速にシステムをインストールできます。
 
-**Required Components**
+**必要なコンポーネント**
 
-* A Personal Computer
-* A NVMe SSD
-* A NVMe to USB Adapter
-* Micro SD Card and Reader
+* パーソナルコンピューター
+* NVMe SSD
+* NVMe–USB アダプター
+* Micro SD カードとカードリーダー
 
 .. _update_bootloader:
 
-1. Update the Bootloader
+1. ブートローダーを更新する
 --------------------------------
 
-First, you need to update the Raspberry Pi 5 bootloader to boot from NVMe before trying USB and then SD Card.
+まず、USB → SD カードの順で試行する前に、NVMe から起動できるよう Raspberry Pi 5 のブートローダーを更新する必要があります。
 
 .. .. raw:: html
 
@@ -39,135 +39,135 @@ First, you need to update the Raspberry Pi 5 bootloader to boot from NVMe before
 
 .. note::
 
-    At this step, it is recommended to use a spare Micro SD card. First, write the bootloader to this Micro SD card and then immediately insert it into the Raspberry Pi to enable booting from an NVMe device.
+    このステップでは予備の Micro SD カードを使用することを推奨します。まずこの Micro SD カードにブートローダーを書き込み、すぐに Raspberry Pi に挿入して NVMe デバイスからの起動を有効にします。
     
-    Alternatively, you can write the bootloader directly to your NVMe device first, then insert it into the Raspberry Pi to change its boot method. Afterwards, connect the NVMe SSD to a computer to install the operating system, and once the installation is complete, reinsert it back into the Raspberry Pi.
+    あるいは、先にブートローダーを NVMe デバイスへ直接書き込み、その後 Raspberry Pi に挿入して起動方法を変更することもできます。その後、NVMe SSD を PC に接続して OS をインストールし、完了後に再び Raspberry Pi に戻してください。
 
-#. Insert your spare Micro SD card or NVMe SSD into your computer or laptop using a Reader.
+#. 予備の Micro SD カードまたは NVMe SSD をカードリーダー経由で PC／ノート PC に挿入します。
 
-#. Within the |link_rpi_imager|, click **Raspberry Pi Device** and select the **Raspberry Pi 5** model from the dropdown list.
+#. |link_rpi_imager| を開き、 **Raspberry Pi デバイス** をクリックして **Raspberry Pi 5** を選択します。
 
    .. image:: img/os_choose_device_pi5.png
       :width: 90%
 
-#. On the **Operating System** tab, scroll down and select **Misc utility images**.
+#. **Operating System** タブを下にスクロールし、 **各種ユーティリティイメージ** を選択します。
 
    .. image:: img/nvme_misc.png
       :width: 90%
 
-#. Select **Bootloader (Pi 5 family)**.
+#. **Bootloader (Pi 5 family)** を選択します。
 
    .. image:: img/nvme_bootloader.png
       :width: 90%
       
 
-#. Select **NVMe/USB Boot** to enable Raspberry Pi 5 to boot from NVMe before trying USB and then SD Card.
+#. **NVMe/USB Boot** を選択し、Raspberry Pi 5 が USB や SD カードより先に NVMe を試行するよう設定します。
 
    .. image:: img/nvme_nvme_boot.png
       :width: 90%
       
 
 
-#. In the **Storage** option, select the appropriate storage device for the installation.
+#. **Storage/ストレージ** で書き込み先となるストレージデバイスを選択します。
 
    .. note::
 
-      Ensure you select the correct storage device. To avoid confusion, disconnect any additional storage devices if multiple ones are connected.
+      正しいストレージを選択してください。複数のデバイスが接続されている場合は、トラブルを避けるため不要なデバイスを外すことを推奨します。
 
    .. image:: img/os_choose_sd.png
       :width: 90%
       
 
-#. Now you can click **NEXT**. If the storage device contains existing data, ensure you back it up to prevent data loss. Proceed by clicking **Yes** if no backup is needed.
+#. **NEXT** をクリックします。ストレージに既存データがある場合はバックアップを取ってください。必要なければ **Yes** を押して続行します。
 
    .. image:: img/os_continue.png
       :width: 90%
       
 
-#. Soon, you will be prompted that **NVMe/USB Boot** has been written to your storage device.
+#. しばらくすると、 **NVMe/USB Boot** がストレージデバイスに書き込まれたことが通知されます。
 
    .. image:: img/nvme_boot_finish.png
       :width: 90%
       
 
-#. Now, you can insert your Micro SD card or NVMe SSD into the Raspberry Pi. After powering the Raspberry Pi with a Type C adapter, the bootloader from the Micro SD card or NVMe SSD will be written to the Raspberry Pi's EEPROM.
+#. Micro SD カードまたは NVMe SSD を Raspberry Pi に挿入します。Type-C アダプターで通電すると、ブートローダーが Raspberry Pi の EEPROM に書き込まれます。
 
 .. note::
 
-    Afterward, the Raspberry Pi will boot from NVMe before trying USB and then the SD Card. 
+    これ以降、Raspberry Pi は NVMe → USB → SD カードの順に起動を試行します。
     
-    Power off the Raspberry Pi and remove the Micro SD card or NVMe SSD.
+    書き込み完了後、Raspberry Pi の電源を切り、Micro SD カードまたは NVMe SSD を取り外してください。
 
 
 2. Install OS to NVMe SSD
 -----------------------------------
 
-Now you can install the operating system on your NVMe SSD.
+ここから NVMe SSD へ OS をインストールします。
 
 
-#. Within the |link_rpi_imager|, click **Raspberry Pi Device** and select the **Raspberry Pi 5** model from the dropdown list.
+#. |link_rpi_imager| を開き、 **Raspberry Pi デバイス** → **Raspberry Pi 5** を選択します。
 
    .. image:: img/os_choose_device_pi5.png
       :width: 90%
 
-#. Select **Operating System** and opt for the recommended operating system version.
+#. **Operating System** をクリックし、推奨される OS を選択します。
 
    .. image:: img/os_choose_os.png
       :width: 90%
       
 
-#. In the **Storage** option, select the appropriate storage device for the installation.
+#. **Storage** で NVMe SSD を選択します。
 
    .. image:: img/nvme_ssd_storage.png
       :width: 90%
       
 
-#. Click **NEXT** and then **EDIT SETTINGS** to tailor your OS settings. 
+#. **NEXT** → **EDIT SETTINGS** をクリックして OS 設定をカスタマイズします。
 
    .. image:: img/os_enter_setting.png
       :width: 90%
       
 
-   * Define a **hostname** for your Raspberry Pi. The hostname is your Raspberry Pi's network identifier. You can access your Pi using ``<hostname>.local`` or ``<hostname>.lan``.
+   * **hostname** を設定します。ホスト名はネットワーク上での識別名で、 ``<hostname>.local`` や ``<hostname>.lan`` からアクセスできます。
   
      .. image:: img/os_set_hostname.png
          
-   * Create a **Username** and **Password** for the Raspberry Pi's administrator account. Establishing a unique username and password is vital for securing your Raspberry Pi, which lacks a default password.
+   * 管理者アカウント用に **Username** と **Password** を作成します。Raspberry Pi にはデフォルトパスワードがないため、必ず独自に設定してください。
 
      .. image:: img/os_set_username.png
          
-   * Configure the wireless LAN by providing your network's **SSID** and **Password**.
+   * 無線 LAN の **SSID** と **Password** を入力します。
 
      .. note::
 
-       Set the ``Wireless LAN country`` to the two-letter `ISO/IEC alpha2 code <https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements>`_ corresponding to your location.
+       ``Wireless LAN country`` は、お住まいの地域に対応する 2 文字の `ISO/IEC alpha2 コード <https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements>`_ に設定してください。
 
      .. image:: img/os_set_wifi.png
          
-   * To remotely connect to your Raspberry Pi, enable SSH in the Services tab.
+   * リモート接続を行う場合は、Services タブで SSH を有効化します。
 
-     * For **password authentication**, use the username and password from the General tab.
-     * For public-key authentication, choose "Allow public-key authentication only". If you have an RSA key, it will be used. If not, click "Run SSH-keygen" to generate a new key pair.
+     * **パスワード認証** を使用する場合は、General タブで設定したユーザー名／パスワードを利用します。
+     * 公開鍵認証の場合、「Allow public-key authentication only」を選びます。RSA キーがあればそれが使用され、なければ「Run SSH-keygen」で新しいキーを生成します。
 
      .. image:: img/os_enable_ssh.png
          
-   * The **Options** menu lets you configure Imager's behavior during a write, including playing sound when finished, ejecting media when finished, and enabling telemetry.
+   * **Options** メニューでは、書き込み完了時の動作（完了音・メディアの自動取り外し・テレメトリ）を設定できます。
 
      .. image:: img/os_options.png
 
-#. When you've finished entering OS customisation settings, click **Save** to save your customisation. Then, click **Yes** to apply them when writing the image.
+#. 設定が完了したら **Save** をクリックして保存し、次に **Yes** を押して設定を適用します。
 
    .. image:: img/os_click_yes.png
       :width: 90%
       
 
-#. If the NVMe SSD contains existing data, ensure you back it up to prevent data loss. Proceed by clicking **Yes** if no backup is needed.
+#. NVMe SSD に既存データがある場合はバックアップを推奨します。不要であれば **Yes** を押して続行します。
 
    .. image:: img/nvme_erase.png
       :width: 90%
       
 
-#. When you see the "Write Successful" popup, your image has been completely written and verified. You're now ready to boot a Raspberry Pi from the NVMe SSD!
+#. 「Write Successful」と表示されれば、イメージの書き込みと検証が完了です。NVMe SSD から Raspberry Pi を起動する準備は万端です！
 
    .. image:: img/nvme_install_finish.png
       :width: 90%

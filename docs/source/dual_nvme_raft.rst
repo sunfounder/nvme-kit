@@ -1,16 +1,16 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    こんにちは、Facebook の SunFounder Raspberry Pi & Arduino & ESP32 愛好家コミュニティへようこそ！Raspberry Pi、Arduino、ESP32 の世界を、同じ志を持つ仲間たちと一緒により深く楽しみましょう。
 
-    **Why Join?**
+    **参加する理由は？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **専門サポート** ：コミュニティとサポートチームによるアフターサービスや技術的な問題解決が受けられます。
+    - **学ぶ＆共有する** ：スキル向上につながるヒントやチュートリアルを共有できます。
+    - **先行プレビュー** ：新製品発表や先行プレビューをいち早くチェックできます。
+    - **特別割引** ：最新製品を対象とした特別割引をお楽しみいただけます。
+    - **季節イベント＆プレゼント企画** ：キャンペーンやプレゼント企画に参加できます。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 一緒に学び、創造を楽しむ準備はできましたか？[|link_sf_facebook|] をクリックして今すぐ参加しましょう！
 
 
 Dual NVMe Raft
@@ -20,44 +20,44 @@ Dual NVMe Raft
 .. image:: img/O0917V10-pic.jpg
     :align: center
 
+**Dual NVMe Raft** は、Raspberry Pi 5 の PCIe インターフェースに接続し、2 つの M.2 デバイス（NVMe SSD やその他の PCIe アクセサリ）を同時に利用できるようにする拡張ボードです。
 
-The **Dual NVMe Raft** enables you to connect two M.2 peripheral devices (such as NVMe drives and other PCIe accessories) to the Raspberry Pi 5's PCIe interface.
+本キットには PCIe Gen 2 スイッチが統合されており、2230 / 2242 / 2260 / 2280 の各サイズに対応した 2 基の M.2 M-Key PCIe スロットを搭載しています。これにより、2 台の NVMe Gen2 SSD や AI アクセラレーターを装着できます。
 
-The Dual NVMe Kit integrates a PCIe Gen 2 switch with two M.2 M-key PCIe slots supporting 2230, 2242, 2260, and 2280 sizes, allowing the installation of two NVMe Gen2 SSDs or AI accelerators.  
-Users can configure two NVMe SSDs in software RAID 0 or RAID 1 for NAS setups, combine one AI accelerator with one NVMe SSD to enhance AI performance, or install two AI accelerators for even more powerful AI capabilities.
+ソフトウェア RAID 0 / RAID 1 を構成して NAS を構築したり、AI アクセラレーター 1 台＋NVMe SSD 1 台の構成で AI 性能を強化したり、さらに 2 台の AI アクセラレーターを組み合わせて高い AI パフォーマンスを実現することも可能です。
 
-.. note:: It is recommended to use the official 27W power supply for the Raspberry Pi 5 when using it with either Dual NVMe Raft or General NVMe PIP, to ensure sufficient and stable power delivery. Using unofficial, underpowered, or non-compliant power adapters may result in SSDs failing to operate properly.
+.. note:: Dual NVMe Raft または General NVMe PIP を使用する場合、Raspberry Pi 5 には安定した電力供給のため公式 27W 電源アダプターの使用を推奨します。非公式・低出力・規格外の電源を使用すると SSD が正常に動作しない場合があります。
 
-.. warning:: Never hot-plug NVMe SSDs as it may result in damage to your devices.
-
------------------------------------------------------------------------
-
-**Features**
-
-- Dual-channel PCIe 2.0 interface with a peak transfer rate of up to 500 MB/s
-- Compatible with M.2 NVMe SSDs using the M-Key interface; supports sizes 2230, 2242, 2260, and 2280
-- Onboard 3.3V power supply supports up to 3A output
-- Since the Raspberry Pi's PCIe interface provides only 1A (5W), an external 5V power source is recommended when higher power (up to 10W) is required
-- Includes a 2-pin 2.54mm header and cable for additional external power input
-- Designed to mount on the back of the Raspberry Pi without interfering with active cooling or other compatible expansion boards
-- Connects to the Raspberry Pi via an FPC (Flexible Printed Circuit) cable
-- Equipped with three status LEDs: STA1 and STA2 indicate activity on each PCIe channel, while PWR shows power status
+.. warning:: NVMe SSD のホットプラグは絶対に行わないでください。デバイスが損傷する可能性があります。
 
 -----------------------------------------------------------------------
 
+**特徴**
 
-**Hardware Overview**
+- デュアルチャネル PCIe 2.0 インターフェース（最大 500 MB/s の転送速度）
+- M-Key 対応の M.2 NVMe SSD をサポート、2230 / 2242 / 2260 / 2280 サイズに対応
+- オンボード 3.3V 電源は最大 3A 出力に対応
+- Raspberry Pi の PCIe インターフェースは 1A（5W）までのため、最大 10W の電力が必要な場合は別途 5V 外部電源の併用を推奨
+- 外部給電用 2 ピン 2.54mm ヘッダーとケーブルを同梱
+- Raspberry Pi の背面に取り付け可能で、アクティブクーラーや他の拡張ボードと干渉しない設計
+- FPC（フレキシブルプリントケーブル）を使用して Raspberry Pi と接続
+- 3 つのステータス LED を搭載：STA1 / STA2（各 PCIe チャネルの動作表示）、PWR（電源状態）
+
+-----------------------------------------------------------------------
+
+
+**ハードウェア概要**
 
 
 .. image:: img/O0917V10.png
     :align: center
 
-* **PCIe Port**: Connects to the Raspberry Pi via an FPC cable to transfer PCIe signals between the board and the Pi.
-* **Extra Power Input**: Provides additional 5V input when higher power is needed for NVMe SSDs. Useful when the Pi’s PCIe interface cannot supply enough current.
-* **Power Indicator**: Indicates whether the board is receiving power. If off, check the PCIe cable or external power.
-* **Force Enable**: Forces the 3.3V power supply to turn on regardless of PCIe signal. Use this jumper if the system doesn't provide the power-enable signal.
-* **NVMe SSD Slot**: Accepts M.2 NVMe SSDs (M-Key), compatible with 2230, 2242, 2260, and 2280 form factors.
-* **STA Indicator**: Indicates the activity status of each NVMe SSD slot. Blinks during data transfer or device activity.
+* **PCIe ポート** ：FPC ケーブルを介して Raspberry Pi と接続し、PCIe 信号を伝送します。
+* **追加電源入力** ：NVMe SSD により多くの電力が必要な場合に使用する 5V の追加給電ポートです。Pi の PCIe 電源だけでは不足する際に有効です。
+* **電源インジケーター** ：基板が電力を受け取っているかを示します。点灯しない場合は PCIe ケーブルまたは外部電源を確認してください。
+* **強制有効化（Force Enable）** ：PCIe 信号に関係なく 3.3V 電源を強制的にオンにするジャンパです。システムが電源イネーブル信号を提供しない場合に使用します。
+* **NVMe SSD スロット** ：M-Key 対応の M.2 NVMe SSD を装着でき、2230 / 2242 / 2260 / 2280 のフォームファクターに対応します。
+* **STA インジケーター** ：各 NVMe SSD スロットの動作状態を示す LED で、データ転送時に点滅します。
 
 
 

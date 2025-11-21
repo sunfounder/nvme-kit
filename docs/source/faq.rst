@@ -1,232 +1,243 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    こんにちは、Facebook の SunFounder Raspberry Pi & Arduino & ESP32 愛好家コミュニティへようこそ！Raspberry Pi、Arduino、ESP32 の世界を、同じ志を持つ仲間たちと一緒により深く楽しみましょう。
 
-    **Why Join?**
+    **参加する理由は？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **専門サポート** ：コミュニティとサポートチームによるアフターサービスや技術的な問題解決が受けられます。
+    - **学ぶ＆共有する** ：スキル向上につながるヒントやチュートリアルを共有できます。
+    - **先行プレビュー** ：新製品発表や先行プレビューをいち早くチェックできます。
+    - **特別割引** ：最新製品を対象とした特別割引をお楽しみいただけます。
+    - **季節イベント＆プレゼント企画** ：キャンペーンやプレゼント企画に参加できます。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 一緒に学び、創造を楽しむ準備はできましたか？[|link_sf_facebook|] をクリックして今すぐ参加しましょう！
+    
 
 
+=========================
+FAQ - NVMe キットシリーズ
+=========================
 
-=====================
-FAQ - NVMe Kit Series
-=====================
+このセクションでは、 **SunFounder NVMe Kit シリーズ** （ **Dual NVMe Raft** および **General NVMe PIP**）に関するよくある質問に回答します。
 
-This section answers common questions about the **SunFounder NVMe Kit Series**, including
-both **Dual NVMe Raft** and **General NVMe PIP**.
 
-If you're unsure which kit you own, see :ref:`identify_model`.
+お持ちのキットがどちらかわからない場合は :ref:`identify_model` を参照してください。
 
 .. contents::
    :local:
    :depth: 2
    :backlinks: none
 
-General Questions
-=================
+一般的な質問
+===================
 
-Q1. How to identify my NVMe Kit?
+Q1. NVMe キットの見分け方は？
 --------------------------------------------------------
 
-The **Dual NVMe Raft** supports two NVMe SSDs, while the **General NVMe PIP** supports only one.
-If your board has two M.2 slots and a larger form factor, it is the Dual NVMe Raft.
+**Dual NVMe Raft** は NVMe SSD を 2 基搭載でき、 **General NVMe PIP** は 1 基のみ対応しています。  
+基板に M.2 スロットが 2 つあり、サイズが大きい場合は Dual NVMe Raft です。
 
-Q2. My PWR LED is off, what should I check?
+Q2. PWR LED が点灯しません。何を確認すればよいですか？
 -------------------------------------------------------------------
-1. Ensure the FPC (PCIe) cable is properly connected and oriented.  
-2. Use the official **27 W Raspberry Pi 5 power supply** — underpowered adapters may cause the LED to remain off.  
-3. Check whether the board’s **FORCE EN** jumper is correctly set.  
-4. If the LED still stays off, try providing external 5 V power.
+1. FPC（PCIe）ケーブルが正しい向きで確実に接続されているか確認してください。  
+2. **Raspberry Pi 5 公式 27W 電源アダプター** を使用してください。出力不足のアダプターでは LED が消灯したままになることがあります。  
+3. 基板上の **FORCE EN** ジャンパ設定を確認してください。  
+4. それでも点灯しない場合は、外部 5V 電源を試してください。
 
-Q3. The SSD is not detected by the system.
+Q3. SSD がシステムに認識されません。
 -----------------------------------------------------------------
-Check the following:
+以下を確認してください：
 
-- Run ``dmesg | grep pcie`` to verify PCIe initialization.  
-- Run ``lspci`` and ``ls /dev/nvme*`` to see if the SSD appears.  
-- Ensure ``dtparam=pciex1`` or ``dtparam=nvme`` is added to ``/boot/firmware/config.txt``.  
-- Try reseating or swapping the SSD or the cable.
+- ``dmesg | grep pcie`` を実行し、PCIe 初期化ログを確認する  
+- ``lspci`` や ``ls /dev/nvme*`` を実行して SSD が表示されるか確認  
+- ``/boot/firmware/config.txt`` に ``dtparam=pciex1`` または ``dtparam=nvme`` が設定されているか確認  
+- SSD やケーブルの差し直し、別の SSD を試す
 
-Q4. Raspberry Pi cannot boot from NVMe SSD.
+Q4. Raspberry Pi が NVMe SSD から起動できません。
 -------------------------------------------------------------------
 
-- Confirm you’ve **updated the bootloader** to NVMe/USB mode.  
-- Ensure EEPROM boot order is set to PCIe first.  
-- Verify ``dtparam=pciex1_no_l0s=on`` is enabled.  
-- Make sure the NVMe SSD has a valid OS image (see :ref:`install_raspberry_os`).
+- ブートローダーが **NVMe/USB ブートモード** に更新されていることを確認  
+- EEPROM のブート順序が PCIe 優先になっているか確認  
+- ``dtparam=pciex1_no_l0s=on`` が有効化されているか確認  
+- NVMe SSD に正しく OS イメージが書き込まれているか確認（ :ref:`install_raspberry_os` ）
 
-Q5. What is the “FORCE ENABLE” jumper?
+Q5. “FORCE ENABLE” ジャンパとは何ですか？
 --------------------------------------------------------------
-The FORCE EN jumper (J4) manually enables the 3.3 V rail for NVMe SSDs when
-the PCIe power signal isn’t provided.  
-Use it only when the SSD isn’t powering on automatically.
+FORCE EN（J4）は、PCIe 電源信号が提供されない場合に  
+NVMe SSD 用の 3.3V 電源レールを手動で有効化するジャンパです。  
+SSD が自動で起動しない場合のみ使用します。
 
-Q6. Can I use a longer FPC cable?
+Q6. より長い FPC ケーブルを使ってもいいですか？
 ---------------------------------------------------------
-Not recommended. The included cable is tuned for signal integrity.
-Longer cables may cause instability or detection failure.
+推奨されません。付属ケーブルは信号品質を確保するために最適化されています。  
+長いケーブルは不安定化や認識失敗を招く可能性があります。
 
-Q7. Why is my SSD extremely hot?
+Q7. SSD が非常に熱くなるのはなぜ？
 --------------------------------------------------------
-NVMe SSDs can reach high temperatures under load.
+NVMe SSD は高負荷時に高温になります。
 
-- Ensure proper airflow or active cooling.  
-- Avoid enclosing the Raspberry Pi and NVMe board in sealed cases.  
-- Some SSDs throttle performance above 70 °C; this is normal.
+- 適切なエアフローやアクティブ冷却を使用する  
+- Raspberry Pi と NVMe ボードを密閉ケースに入れない  
+- 多くの SSD は 70℃ を超えると自動で性能を制限します（正常動作）
 
-Q8. The SSD appears but cannot be formatted.
+Q8. SSD は認識されているのにフォーマットできません。
 -------------------------------------------------------------------
-If the SSD shows up in ``lsblk`` but cannot be formatted:
+``lsblk`` に表示されているがフォーマットできない場合：
 
-- Make sure it’s not mounted.  
-- Use ``sudo fdisk /dev/nvme0n1`` to delete old partitions.  
-- Then re-format with ``mkfs.ext4 /dev/nvme0n1p1``.
+- マウントされていないか確認  
+- ``sudo fdisk /dev/nvme0n1`` で既存パーティションを削除  
+- ``mkfs.ext4 /dev/nvme0n1p1`` で再フォーマット
 
-Q9. Power LED flickers or NVMe disconnects under load.
+Q9. 負荷時に電源 LED が点滅したり NVMe が切断されます。
 ------------------------------------------------------------------------------
-This usually indicates **insufficient power**.  
+多くの場合 **電力不足** が原因です。
 
-- Use a genuine 27 W Raspberry Pi power supply.  
-- Avoid powering other peripherals from the same USB port.  
-- Consider using the board’s external 5 V input.
+- 正規の 27W Raspberry Pi 電源を使用  
+- 同じ USB ポートから周辺機器に給電しない  
+- 必要なら NVMe ボードの外部 5V 電源を利用
 
-Q10. PCIe or NVMe not initializing after config changes.
+Q10. config を変更した後、PCIe / NVMe が初期化されません。
 --------------------------------------------------------------------------------
-If ``dmesg`` shows PCIe errors:
+``dmesg`` に PCIe エラーがある場合：
 
-- Double-check ``/boot/firmware/config.txt`` syntax.  
-- Remove extra spaces or duplicate ``dtparam`` lines.  
-- Reset the bootloader using a Micro SD recovery image if needed.
+- ``/boot/firmware/config.txt`` の構文を再確認  
+- 余分なスペースや重複した ``dtparam`` を削除  
+- 必要に応じて Micro SD のリカバリイメージでブートローダーを復旧
 
-Q11. Is it safe to update Raspberry Pi OS?
+Q11. Raspberry Pi OS を更新しても安全ですか？
 -----------------------------------------------------------------
-Yes. Updates are recommended, but always back up data first.  
-If boot fails after an update, re-flash the bootloader using Raspberry Pi Imager.
+はい。更新は推奨されますが、必ず事前にバックアップを取ってください。  
+更新後に起動しない場合は Raspberry Pi Imager でブートローダーを書き直してください。
 
-Q12. Can I copy my existing OS to an NVMe SSD?
+Q12. 既存の OS を NVMe SSD にコピーできますか？
 ----------------------------------------------------------------------
 
-Yes. Use **SD Card Copier** in Raspberry Pi OS to duplicate your Micro SD card to the NVMe drive.  
-See :ref:`copy_sd_to_nvme_rpi`.
+はい。Raspberry Pi OS の **SD Card Copier** を使用して、  
+Micro SD カードを NVMe SSD に複製できます。  
 
-Q13. OpenMediaVault (OMV) cannot detect my disks.
+参照：:ref:`copy_sd_to_nvme_rpi`
+
+Q13. OpenMediaVault（OMV）でディスクが検出されません。
 -------------------------------------------------------------------------
 
-- Verify you installed **Raspberry Pi OS Lite**, not the Desktop version.  
-- Ensure the SSD is properly mounted and formatted (ext4).  
-- Run ``lsblk`` to confirm detection before starting OMV.
+- **Raspberry Pi OS Lite** を使用しているか確認  
+- SSD が正しくマウント・ext4 でフォーマットされているか確認  
+- ``lsblk`` で認識されているか確認してから OMV を設定する
 
-Q14. I get “500 – Internal Server Error” in OMV when setting RAID.
+Q14. RAID 設定時に “500 – Internal Server Error” が表示されます。
 --------------------------------------------------------------------------------
-Restart the OMV service:
+OMV サービスを再起動してください：
 
 .. code-block:: bash
-   
+
    sudo systemctl restart openmediavault
 
-and retry.  Ensure at least two drives are present for RAID 0/1.
+その後再試行してください。RAID 0/1 の構築には 2 台以上のドライブが必要です。
 
-Dual NVMe Raft Specific
-=======================
+===========================
+Dual NVMe Raft に関する項目
+===========================
 
-Q15. Does the Dual NVMe Raft require driver installation?
+Q15. Dual NVMe Raft にドライバーのインストールは必要ですか？
 --------------------------------------------------------------------------------
-No. Raspberry Pi OS Bookworm and most Linux kernels support PCIe NVMe natively.
+不要です。Raspberry Pi OS Bookworm と多くの Linux カーネルは  
+NVMe をネイティブでサポートしています。
 
-Q16. Does it support PCIe Gen 3 or higher drives?
+Q16. PCIe Gen 3 以上の SSD は利用できますか？
 -------------------------------------------------------------------------
-Yes, but all devices operate at **PCIe Gen 2** speeds due to Raspberry Pi 5 limitations.
+はい。しかし Raspberry Pi 5 の仕様により、 **動作はすべて PCIe Gen 2 速度** になります。
 
-Q17. Can I install only one NVMe SSD?
+Q17. NVMe SSD を 1 台だけ取り付けても動作しますか？
 ------------------------------------------------------------
-Yes. It works with one or two drives installed.
+はい。1 台でも 2 台でも正常に動作します。
 
-Q18. Will using both slots reduce performance?
+Q18. 2 台同時に使用すると性能は低下しますか？
 ----------------------------------------------------------------------
-Slightly. Both drives share the same PCIe 2.0 lane, so bandwidth is divided during simultaneous transfers.
+わずかに低下します。  
+Dual NVMe Raft は PCIe 2.0 の 1 レーンを共有するため、同時使用時は帯域が分割されます。
 
-Q19. Can I use one slot for an AI accelerator and the other for storage?
+Q19. 片方に AI アクセラレーター、もう片方に SSD を取り付けられますか？
 --------------------------------------------------------------------------------------
-Yes. You can combine an **AI accelerator (like Hailo)** in one slot and an NVMe SSD in the other.
+はい。 **AI アクセラレーター（例：Hailo）** と NVMe SSD を同時に使用できます。
 
-General NVMe PIP Specific
-=========================
+=============================
+General NVMe PIP に関する項目
+=============================
 
-Q20. Does the NVMe PIP support hot swapping?
+Q20. NVMe PIP はホットスワップに対応していますか？
 --------------------------------------------------------------------
-No. PCIe on Raspberry Pi 5 does **not** support hot plug.  
-Always power off before inserting or removing SSDs.
+いいえ。Raspberry Pi 5 の PCIe は **ホットプラグ非対応** です。  
+SSD の取り外し・装着は必ず電源を切ってから行ってください。
 
-Q21. Can I mount the PIP both above and beside the Pi?
+Q21. PIP は Raspberry Pi の上部・側面どちらにも取り付け可能ですか？
 ------------------------------------------------------------------------------
-Yes. It supports **dual mounting** (top or side) using the included standoffs and FPC cables.  
-Ensure the cable isn’t twisted or bent sharply.
+はい。付属のスペーサーと FPC ケーブルを使用することで、  
+ **上側・横側のどちらにも取り付け可能** です。  
+ただし、ケーブルを無理に曲げたりねじったりしないよう注意してください。
 
-Q22. Does the NVMe PIP need external power?
+Q22. NVMe PIP に外部電源は必要ですか？
 -------------------------------------------------------------------
-Normally no, but high-power SSDs (> 5 W) may require connecting the 2-pin external 5 V input.
+通常は不要ですが、5W を超える高消費電力 SSD を使用する場合、  
+2 ピンの外部 5V 電源の接続を推奨します。
 
-Compatibility and Other Topics
+==============================
+互換性およびその他のトピック
 ==============================
 
-Q23. Which SSDs are compatible?
+Q23. どの SSD が互換性がありますか？
 -----------------------------------------------------------
-See :ref:`compatible_nvme_ssds` for the tested list.  
-Avoid models using **Phison controllers** (e.g. WD SN770, Corsair MP600).
+テスト済みの SSD リストは :ref:`compatible_nvme_ssds` を参照してください。  
+ **Phison コントローラー** 搭載モデル（WD SN770、Corsair MP600 など）は非推奨です。
 
-Q24. Why can’t I boot with a Western Digital Blue SN550 SSD?
+Q24. Western Digital Blue SN550 で起動できないのはなぜ？
 ------------------------------------------------------------------------------------
-Older bootloaders cannot recognize this drive.  
-Install the latest ``pieeprom-2024-01-24.bin`` via ``sudo rpi-eeprom-update``.
+古いブートローダーでは認識されません。  
+``sudo rpi-eeprom-update`` を実行し、  
+最新の ``pieeprom-2024-01-24.bin`` をインストールしてください。
 
-Q25. Compatibility between AI Kit, AI HAT+, and NVMe modules
+Q25. AI Kit、AI HAT+、NVMe モジュールの互換性について
 -------------------------------------------------------------------------------------
-The **Raspberry Pi AI Kit** and the **AI HAT+** are both *official* Raspberry Pi products, but they differ in design:
+ **Raspberry Pi AI キット** と **AI HAT+** はどちらも *公式* の Raspberry Pi 製品ですが、設計が異なります：
 
-- **Raspberry Pi AI Kit** includes a **M.2 HAT+** carrier and a **detachable Hailo-8L M.2 module (2242, M-Key)**.  
+- **Raspberry Pi AI キット** には、**M.2 HAT+ キャリア** と **着脱可能な Hailo-8L M.2 モジュール（2242・M-Key）** が含まれています。  
 
-   The AI module is pre-installed on the HAT+ and can be removed.  
-   This M.2 module can be **installed directly into the General NVMe PIP** (M-Key slot) if desired.  
-   When doing so, ensure adequate cooling and power delivery.
+   AI モジュールはあらかじめ HAT+ に搭載されていますが、取り外すことができます。  
+   この M.2 モジュールは、必要に応じて **General NVMe PIP（M-Key スロット）に直接装着することも可能です** 。  
+   その際は、十分な冷却と電力供給を確保してください。
 
-   .. image::  img/output2.jpg
+  .. image::  img/output2.jpg
       :width: 400
 
-- **Raspberry Pi AI HAT+** is an *integrated board* with a built-in Hailo accelerator chip (Hailo-8L 13 TOPS or Hailo-8 26 TOPS).  
+- **Raspberry Pi AI HAT+** は、Hailo アクセラレーター（Hailo-8L 13 TOPS または Hailo-8 26 TOPS）を内蔵した **一体型ボード** です。
 
-   Its accelerator is soldered onto the PCB and **cannot be detached or used with NVMe boards**.  
-   It also occupies the Pi 5’s PCIe interface, meaning it **cannot be used simultaneously** with any NVMe expansion.
+   アクセラレーターは基板に直接はんだ付けされているため、 **取り外したり NVMe ボードで使用することはできません** 。  
+   また、このボードは Pi 5 の PCIe インターフェースを占有するため、 **NVMe 拡張モジュールと同時に使用することはできません** 。
 
-   .. image::  img/output3.png
+  .. image::  img/output3.png
       :width: 400
 
 .. note::
-   When moving the Hailo module from the AI Kit to the NVMe PIP:
+   AI Kit の Hailo モジュールを NVMe PIP に移す場合：
 
-   - Verify form factor (M.2 2242, M-Key) and standoff alignment.  
-   - Provide sufficient cooling (the Hailo module can reach > 70 °C under load).  
-   - Use the official Raspberry Pi AI Kit SDK and Hailo driver stack for software setup.
+   - M.2 2242（M-Key）であることを確認  
+   - スタンドオフ位置の一致を確認  
+   - 十分な冷却を確保（高負荷で 70℃ 以上になる場合あり）  
+   - Raspberry Pi AI Kit SDK と Hailo ドライバーを使用すること
 
-Q26. Is RAID 0/1 supported on Raspberry Pi?
+Q26. Raspberry Pi で RAID 0/1 は使えますか？
 -------------------------------------------------------------------
-Yes, using **software RAID** (via OpenMediaVault).  
-RAID 0 = performance, RAID 1 = redundancy.
+はい。 **OpenMediaVault** を使用したソフトウェア RAID に対応しています。  
+RAID 0 = 高速化、RAID 1 = 冗長化。
 
-Q27. My NVMe SSD disappears after reboot.
+Q27. NVMe SSD が再起動後に消えることがあります。
 -----------------------------------------------------------------
-Possible causes:
+考えられる原因：
 
-- PCIe not initialized at boot (check ``config.txt``).  
-- Power supply insufficient.  
-- SSD requires more than 3 A startup current.
+- 起動時に PCIe の初期化が行われていない（ ``config.txt`` を確認）  
+- 電力不足  
+- SSD の起動電流が 3A を超える場合
 
-Q28. Where can I get help or share feedback?
+Q28. サポートやフィードバックはどこでできますか？
 --------------------------------------------------------------------
-Join our official **SunFounder Raspberry Pi Community** on Facebook for troubleshooting and discussion.
+公式の **SunFounder Raspberry Pi コミュニティ（Facebook）** に参加してご相談ください。
 

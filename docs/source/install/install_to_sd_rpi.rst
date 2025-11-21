@@ -1,22 +1,22 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    こんにちは、Facebook の SunFounder Raspberry Pi & Arduino & ESP32 愛好家コミュニティへようこそ！Raspberry Pi、Arduino、ESP32 の世界を、同じ志を持つ仲間たちと一緒により深く楽しみましょう。
 
-    **Why Join?**
+    **参加する理由は？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **専門サポート** ：コミュニティとサポートチームによるアフターサービスや技術的な問題解決が受けられます。
+    - **学ぶ＆共有する** ：スキル向上につながるヒントやチュートリアルを共有できます。
+    - **先行プレビュー** ：新製品発表や先行プレビューをいち早くチェックできます。
+    - **特別割引** ：最新製品を対象とした特別割引をお楽しみいただけます。
+    - **季節イベント＆プレゼント企画** ：キャンペーンやプレゼント企画に参加できます。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 一緒に学び、創造を楽しむ準備はできましたか？[|link_sf_facebook|] をクリックして今すぐ参加しましょう！
 
 .. _install_os_sd_rpi:
 
-Installing the OS on a Micro SD Card
+Micro SD カードへの OS インストール
 ============================================================
-If you are using a Micro SD card, you can follow the tutorial below to install the system onto your Micro SD card.
+Micro SD カードを使用する場合は、以下のチュートリアルに沿ってシステムを Micro SD カードへインストールできます。
 
 .. .. raw:: html
 
@@ -24,77 +24,76 @@ If you are using a Micro SD card, you can follow the tutorial below to install t
 
 **Required Components**
 
-* A Personal Computer
-* A Micro SD card and Reader
+* パーソナルコンピューター
+* Micro SD カードとカードリーダー
 
 **Steps**
 
-#. Insert your SD card into your computer or laptop using a Reader.
+#. SD カードをカードリーダーに挿入し、PC またはノート PC に接続します。
 
-#. Within the |link_rpi_imager|, click **Raspberry Pi Device** and select the **Raspberry Pi 5** model from the dropdown list.
+#. |link_rpi_imager| を開き、 **Raspberry Pi デバイス** をクリックして **Raspberry Pi 5** を選択します。
 
    .. image:: img/os_choose_device_pi5.png
       :width: 90%
 
-#. Select **Operating System** and opt for the recommended operating system version.
+#. **Operating System** を選択し、推奨される OS バージョンを選びます。
 
    .. image:: img/os_choose_os.png
       :width: 90%
 
-#. Click **Choose Storage** and select the appropriate storage device for the installation.
+#. **Choose Storage** をクリックし、インストール先のストレージデバイスを選択します。
 
    .. image:: img/os_choose_sd.png
       :width: 90%
 
-#. Click **NEXT** and then **EDIT SETTINGS** to tailor your OS settings. 
+#. **NEXT** をクリックし、続いて **EDIT SETTINGS** を選択して OS 設定をカスタマイズします。
 
    .. image:: img/os_enter_setting.png
       :width: 90%
       
 
-   * Define a **hostname** for your Raspberry Pi. The hostname is your Raspberry Pi's network identifier. You can access your Pi using ``<hostname>.local`` or ``<hostname>.lan``.
+   * Raspberry Pi の **hostname** を設定します。ホスト名はネットワーク上で Raspberry Pi を識別するための名称で、 ``<hostname>.local`` または ``<hostname>.lan`` からアクセスできます。
 
      .. image:: img/os_set_hostname.png
-   
 
-   * Create a **Username** and **Password** for the Raspberry Pi's administrator account. Establishing a unique username and password is vital for securing your Raspberry Pi, which lacks a default password.
+
+   * 管理者アカウント用に **Username** と **Password** を作成します。Raspberry Pi にはデフォルトのパスワードがないため、安全性確保のためにも必ず独自の情報を設定してください。
 
      .. image:: img/os_set_username.png      
 
-   * Configure the wireless LAN by providing your network's **SSID** and **Password**.
+   * 無線 LAN の **SSID** と **Password** を設定します。
 
      .. note::
 
-       Set the ``Wireless LAN country`` to the two-letter `ISO/IEC alpha2 code <https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements>`_ corresponding to your location.
+       ``Wireless LAN country`` は、お住まいの地域に対応する 2 文字の `ISO/IEC alpha2 コード <https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements>`_ を入力してください。
 
      .. image:: img/os_set_wifi.png
 
 
-   * To remotely connect to your Raspberry Pi, enable SSH in the Services tab.
+   * Raspberry Pi にリモート接続するため、Services タブで SSH を有効化します。
 
-     * For **password authentication**, use the username and password from the General tab.
-     * For public-key authentication, choose "Allow public-key authentication only". If you have an RSA key, it will be used. If not, click "Run SSH-keygen" to generate a new key pair.
+     * **password authentication** を使用する場合は、General タブで設定したユーザー名とパスワードを使用します。
+     * 公開鍵認証を使用する場合は「Allow public-key authentication only」を選択します。RSA キーがある場合はそれが使用され、なければ「Run SSH-keygen」をクリックして新しいキーを生成します。
 
      .. image:: img/os_enable_ssh.png
 
-   * The **Options** menu lets you configure Imager's behavior during a write, including playing sound when finished, ejecting media when finished, and enabling telemetry.
+   * **Options** メニューでは、書き込み完了時の動作（完了音の再生、書き込み完了後のメディア取り外し、テレメトリの有効化）を設定できます。
 
      .. image:: img/os_options.png
 
-#. When you've finished entering OS customisation settings, click **Save** to save your customisation. Then, click **Yes** to apply them when writing the image.
+#. OS のカスタマイズが完了したら **Save** をクリックして設定を保存し、次に **Yes** をクリックしてイメージ書き込み時に適用します。
 
    .. image:: img/os_click_yes.png
       :width: 90%
-      
 
-#. If the SD card contains existing data, ensure you back it up to prevent data loss. Proceed by clicking **Yes** if no backup is needed.
+
+#. SD カードに既存データがある場合は、データ損失を避けるためバックアップを推奨します。不要な場合は **Yes** を押して続行します。
 
    .. image:: img/os_continue.png
       :width: 90%
-      
 
-#. When you see the "Write Successful" popup, your image has been completely written and verified. You're now ready to boot a Raspberry Pi from the Micro SD Card!
+
+#. 「Write Successful」と表示されれば、イメージの書き込みと検証が完了です。Micro SD カードから Raspberry Pi を起動する準備は整いました！
 
    .. image:: img/os_finish.png
       :width: 90%
-      

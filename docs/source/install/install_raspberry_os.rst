@@ -1,44 +1,44 @@
-.. note::
+.. note:: 
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    こんにちは、Facebook の SunFounder Raspberry Pi & Arduino & ESP32 愛好家コミュニティへようこそ！Raspberry Pi、Arduino、ESP32 の世界を、仲間のエンスージアストたちと一緒により深く楽しみましょう。
 
-    **Why Join?**
+    **参加する理由は？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **専門サポート** ：コミュニティとサポートチームによるアフターサービスや技術的な問題解決が受けられます。
+    - **学ぶ＆共有する** ：スキル向上につながるヒントやチュートリアルを共有できます。
+    - **先行プレビュー** ：新製品発表や先行プレビューをいち早くチェックできます。
+    - **特別割引** ：最新製品を対象とした特別割引をお楽しみいただけます。
+    - **季節イベント＆プレゼント企画** ：キャンペーンやプレゼント企画に参加できます。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 一緒に学び、創造を楽しむ準備はできましたか？[|link_sf_facebook|] をクリックして今すぐ参加しましょう！
 
 .. _install_raspberry_os:
 
-Installing Raspberry Pi OS
+Raspberry Pi OS のインストール
 ================================================================================
 
+この章では、オペレーティングシステムのインストール方法について説明します。すべてのインストール手順は |link_rpi_imager| に基づいており、まずこのツールをインストールする必要があります。
 
-In this chapter, you will learn how to install the operating systems. All the installation steps depend on the |link_rpi_imager|, which you need to install first.
-
-
-
-You can choose an installation method based on whether you have a Micro SD card or an NVMe SSD available.
+利用できるストレージが Micro SD カードか NVMe SSD かによって、適切なインストール方法を選択できます。
 
 
 
-**Using a Micro SD Card Only**
 
-  If you are only using a Micro SD card, you can simply follow the first method below.
+
+
+**Micro SD カードのみを使用する場合**
+
+  Micro SD カードのみを使用する場合は、以下の最初の方法に従うだけでインストールできます。
 
 **Using an M.2 NVMe SSD**
 
-  * If you have an **M.2 NVMe SSD Enclosure Adapter**, you can connect your SSD to your computer using the adapter and follow the second method to install the OS.  
+  * **M.2 NVMe SSD エンクロージャーアダプター** をお持ちの場合は、アダプターで SSD をコンピューターに接続し、2 番目の方法に従って OS をインストールできます。
 
     .. image:: img/m2_nvme_adapter.png  
         :width: 300
         :align: center
   
-  * If you do not have the adapter shown above, you can first install the OS on a Micro SD card using the first method, then use the third method to copy the system from the Micro SD card to your M.2 NVMe SSD.  
+  * 上記のアダプターがない場合は、まず Micro SD カードに最初の方法で OS をインストールし、続いて 3 番目の方法を使って Micro SD カードから M.2 NVMe SSD にシステムをコピーできます。
 
 .. toctree::
     :maxdepth: 1

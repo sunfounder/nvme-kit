@@ -1,32 +1,32 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    こんにちは、Facebook の SunFounder Raspberry Pi & Arduino & ESP32 愛好家コミュニティへようこそ！Raspberry Pi、Arduino、ESP32 の世界を、同じ志を持つ仲間たちと一緒により深く楽しみましょう。
 
-    **Why Join?**
+    **参加する理由は？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **専門サポート** ：コミュニティとサポートチームによるアフターサービスや技術的な問題解決が受けられます。
+    - **学ぶ＆共有する** ：スキル向上につながるヒントやチュートリアルを共有できます。
+    - **先行プレビュー** ：新製品発表や先行プレビューをいち早くチェックできます。
+    - **特別割引** ：最新製品を対象とした特別割引をお楽しみいただけます。
+    - **季節イベント＆プレゼント企画** ：キャンペーンやプレゼント企画に参加できます。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 一緒に学び、創造を楽しむ準備はできましたか？[|link_sf_facebook|] をクリックして今すぐ参加しましょう！
 
 
 .. _identify_model:
 
-SunFounder NVMe Kit Series
+SunFounder NVMe キットシリーズ
 =====================================
 
-The NVMe Kit Series is a hardware kit for Raspberry Pi, which can be used to read and write NVMe SSDs. It is compatible with Raspberry Pi 5.
+NVMe Kit シリーズは、Raspberry Pi を使用して NVMe SSD の読み書きを行うためのハードウェアキットです。Raspberry Pi 5 に対応しています。
 
-We have two kits, one is **Dual NVMe Raft**, the other is **General NVMe PIP**. The difference between the two kits is that the **Dual NVMe Raft** has two NVMe SSD slots, and the **General NVMe PIP** has one NVMe SSD slot. 
+キットは 2 種類あり、1 つは **Dual NVMe Raft**、もう 1 つは **General NVMe PIP** です。両者の違いは、 **Dual NVMe Raft** は 2 基の NVMe SSD スロットを備えており、 **General NVMe PIP** は 1 基のみの NVMe SSD スロットを搭載している点です。
 
-.. note:: It is recommended to use the official 27W power supply for the Raspberry Pi 5 when using it with either Dual NVMe Raft or General NVMe PIP, to ensure sufficient and stable power delivery. Using unofficial, underpowered, or non-compliant power adapters may result in SSDs failing to operate properly.
+.. note:: Dual NVMe Raft および General NVMe PIP を使用する際は、Raspberry Pi 5 の公式 27W 電源アダプターのご利用を推奨します。安定した電力供給を確保するためです。非公式・低出力・規格外の電源を使用すると、SSD が正常に動作しない可能性があります。
 
-.. warning:: Never hot-plug NVMe SSDs as it may result in damage to your devices.
+.. warning:: NVMe SSD のホットプラグは絶対に行わないでください。デバイス故障の原因となる場合があります。
 
-Continue to read the documentation to learn how to use them.
+このドキュメントを読み進めることで、それぞれの使い方を詳しく確認できます。
 
 
 
@@ -60,7 +60,7 @@ Continue to read the documentation to learn how to use them.
 
 **Copyright Notice**
 
-All contents including but not limited to texts, images, and code in this manual are owned by the SunFounder Company. You should only use it for personal study,investigation, enjoyment, or other non-commercial or nonprofit purposes, under therelated regulations and copyrights laws, without infringing the legal rights of the author and relevant right holders. For any individual or organization that uses these for commercial profit without permission, the Company reserves the right to take legal action.
+本マニュアルに含まれるテキスト・画像・コードなどすべての内容は SunFounder 社に帰属します。これらは関連する法令や著作権規定の範囲内で、個人的な学習・調査・鑑賞・その他の非営利目的でのみ使用できます。著者および権利者の合法的権利を侵害しないようご注意ください。許可なく商用利用を行った個人または団体に対しては、当社は法的措置を講じる権利を保有します。
 
 
 

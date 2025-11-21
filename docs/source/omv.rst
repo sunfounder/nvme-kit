@@ -1,49 +1,49 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    こんにちは、Facebook の SunFounder Raspberry Pi & Arduino & ESP32 愛好家コミュニティへようこそ！Raspberry Pi、Arduino、ESP32 の世界を、同じ志を持つ仲間たちと一緒により深く楽しみましょう。
 
-    **Why Join?**
+    **参加する理由**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **専門サポート**：コミュニティやサポートチームによるアフターサービスや技術的な問題解決を受けられます。
+    - **学びと共有**：スキル向上につながるヒントやチュートリアルを交換できます。
+    - **先行プレビュー**：新製品発表やスニークピークにいち早くアクセスできます。
+    - **特別割引**：最新製品を対象とした限定割引をお楽しみいただけます。
+    - **キャンペーンとプレゼント企画**：プレゼント企画やシーズンイベントに参加できます。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 一緒に探索し、モノづくりを楽しみませんか？[|link_sf_facebook|] をクリックして今すぐ参加！
 
 
-Setting Up OpenMediaVault
+OpenMediaVault の設定
 =====================================
 
 .. warning::
 
-   OpenMediaVault **does not** support installation on the Raspberry Pi OS desktop.
+   OpenMediaVault は **Raspberry Pi OS のデスクトップ版には対応していません** 。
 
-   Please make sure you have installed the correct operating system and configured the network.
-   The procedure here is consistent with :ref:`install_os_sd_rpi`, but when selecting an image, please choose **Raspberry Pi OS Lite** from Raspberry Pi OS (other).
+   正しいオペレーティングシステムがインストールされ、ネットワークが設定されていることを確認してください。  
+   ここで説明する手順は :ref:`install_os_sd_rpi` と同じですが、イメージ選択時には Raspberry Pi OS（other）から **Raspberry Pi OS Lite** を選択してください。
 
    .. image:: img/omv/omv-install-1.png
 
-OpenMediaVault (abbreviated as OMV) is an open-source Network Attached Storage (NAS) operating system based on Debian Linux, designed for home users and small office environments, aiming to simplify storage management and provide rich network service features.
+OpenMediaVault（略して OMV）は、Debian Linux をベースにしたオープンソースの NAS（Network Attached Storage）向けオペレーティングシステムで、家庭および小規模オフィス環境向けに設計されており、ストレージ管理を簡素化しつつ、多様なネットワークサービスを提供します。
 
-Please follow these steps to install OpenMediaVault on your Raspberry Pi:
+以下の手順に従って、Raspberry Pi に OpenMediaVault をインストールしてください。
 
-1. Connect to Your Raspberry Pi Using SSH
+1. SSH を使って Raspberry Pi に接続する
 ---------------------------------------------------------------
 
-   Enter the following command in the terminal:
+   ターミナルで次のコマンドを入力します：
 
    .. code-block:: bash
 
       ssh pi@raspberrypi.local
 
-   If you are using Windows, use PuTTY or another SSH client to connect to your Raspberry Pi.
+   Windows を使用している場合は、PuTTY などの SSH クライアントを使用して Raspberry Pi に接続してください。
 
-2. Install OpenMediaVault
-----------------------------
+2. OpenMediaVault をインストールする
+------------------------------------------
 
-   Enter the following command in the terminal:
+   ターミナルで次のコマンドを入力します：
 
    .. code-block:: bash
 
@@ -51,231 +51,234 @@ Please follow these steps to install OpenMediaVault on your Raspberry Pi:
       chmod +x install  
       sudo ./install -n
 
-   This will download and run the installation script for OpenMediaVault. Do not restart your Raspberry Pi after installation.
+   これにより、OpenMediaVault 用のインストールスクリプトがダウンロードされ実行されます。  
+   インストール後は、Raspberry Pi を再起動しないでください。
 
-3. Access OpenMediaVault
------------------------------
+3. OpenMediaVault にアクセスする
+--------------------------------------
 
-   Enter the following URL in your browser to access OpenMediaVault:
+   ブラウザで次の URL を入力して OpenMediaVault にアクセスします：
 
    .. code-block:: bash
 
       http://raspberrypi.local
 
-   .. note:: If you cannot access the above URL, try using the IP address instead, for example, http://192.168.1.100.
+   .. note:: 上記 URL にアクセスできない場合は、代わりに IP アドレス（例： http://192.168.1.100 ）を使用してください。
 
-   You will see a login page, log in using the default username and password. The default username is ``admin``, and the password is ``openmediavault``.
+   ログインページが表示されたら、デフォルトのユーザー名とパスワードでログインします。 デフォルトのユーザー名は ``admin``、パスワードは ``openmediavault`` です。
 
    .. image:: img/omv/omv-login.png
 
-   After logging in, you will see the main interface of OpenMediaVault.
+   ログイン後、OpenMediaVault のメイン画面が表示されます。
 
    .. image:: img/omv/omv-main.png
 
-   Now that you have successfully installed and accessed OpenMediaVault, you can start configuring and managing your storage.
+   これで OpenMediaVault のインストールとアクセスが完了しました。続いてストレージの設定を行っていきます。
 
 
 
-4. Set Up RAID (Optional)
+4. RAID を設定する（オプション）
 ---------------------------------------
 
-   NVMe RAID is a storage solution that combines multiple NVMe Solid State Drives (SSDs) using RAID technology, aimed at maximizing the high-speed performance of the NVMe protocol and the redundancy/performance enhancement features of RAID. Common modes include RAID 0, 1, 5, 10, etc. For dual NVMe SSDs, RAID 0 and RAID 1 are the most commonly used modes.
+   NVMe RAID は、複数の NVMe SSD を RAID 技術で構成するストレージソリューションで、NVMe プロトコルの高速性と RAID による冗長性・性能向上を同時に活用できます。 一般的な RAID レベルには RAID 0、1、5、10 などがありますが、NVMe SSD が 2 台の場合は主に RAID 0 と RAID 1 を使用します。
 
-   * RAID 0 is a striping technology that divides data into multiple stripes and distributes these stripes across multiple hard drives, thus achieving higher read/write speeds. RAID 0 does not provide redundancy protection, so if any one of the hard drives fails, all data will be lost.
+   * RAID 0 はストライピング方式で、データを複数のストライプに分割し、複数のドライブに分散して保存することで読み書き速度を向上させます。冗長性はなく、いずれか 1 台のドライブが故障すると全データが失われます。
+   
+   * RAID 1 はミラーリング方式で、同じデータを複数のドライブへ複製して保存し、冗長性を確保します。読み書き速度は基本的に単一ドライブの性能に依存しますが、いずれかのドライブが故障しても、残りのドライブからデータを利用できます。
 
-   * RAID 1 is a mirroring technology that copies data across multiple hard drives, thus providing redundancy protection. The read/write speeds of RAID 1 depend on the speed of a single hard drive, as data needs to be read from multiple hard drives. If any one of the hard drives fails, the others can continue to provide data.
+   .. note:: RAID 0 または RAID 1 を構成するには、少なくとも 2 台のディスクが必要です。RAID 0 の場合、RAID ボリュームの容量はすべてのディスク容量の合計になり、RAID 1 の場合は最も小さいディスクの容量と同じになります。
 
-   .. note:: At least mount 2 disks for RAID 0 or RAID 1. In RAID 0, the capacity of the RAID volume will be the sum of the capacities of all disks. In RAID 1,the capacity of the RAID volume will be the same as the capacity of the smallest disk. 
+   1. ``System`` メニューから ``Plugins`` をクリックし、 ``openmediavault-md`` プラグインを検索してインストールします。
 
-   1. In the ``System`` menu click on the ``Plugins`` option, search for the ``openmediavault-md`` plugin, and install it.
 
    .. image:: img/omv/omv-raid-1.png
 
-   2. In the ``Storage`` menu click on the ``Disks`` option, erase two SSDs.
-   
+   2. ``Storage`` メニューの ``Disks`` をクリックし、2 台の SSD を消去します。
+
    .. image:: img/omv/omv-raid-2.png
 
-   3. Please note that this action will erase all data on the hard drives, make sure you have backed up all important data.
+   3. この操作はディスク上のデータをすべて消去します。重要なデータは必ず事前にバックアップを取ってください。
 
    .. image:: img/omv/omv-raid-3.png
 
-   4. Erase mode select ``QUICK`` is sufficient.
+   4. 消去モードは ``QUICK`` を選択すれば十分です。
 
    .. image:: img/omv/omv-raid-4.png
 
-   5. Enter the ``Multiple Device`` tab, click ``Create``.
+   5. ``Multiple Device`` タブを開き、 ``Create`` をクリックします。
 
    .. image:: img/omv/omv-raid-5.png
 
-   6. In the Level option, you can choose Stripe (RAID 0) or Mirror (RAID 1). In the Devices option, select the hard drives you just erased. Click ``Save`` and wait for the RAID configuration to complete.
+   6. Level で Stripe（RAID 0）または Mirror（RAID 1）を選択します。Devices で先ほど消去したディスクを選択し、 ``Save`` をクリックして RAID の作成を開始します。
 
    .. image:: img/omv/omv-raid-6.png
 
-   .. note:: If an error report (500 - Internal Server Error) pops up, try restarting the OMV system.
+   .. note:: RAID 設定時に「500 - Internal Server Error」が表示される場合は、OMV システムの再起動を試してください。
 
-   7. Apply the configuration by clicking on the ``Apply`` button.
+   7. ``Apply`` ボタンをクリックして設定を反映します。
 
    .. image:: img/omv/omv-raid-7.png
 
-   8. After the RAID configuration is complete, you have to wait the state of the RAID to be ``100%``.
+   8. RAID の状態が ``100%`` になるまで待ちます。
 
    .. image:: img/omv/omv-raid-8.png
 
 
-5. Configure Storage
------------------------
+5. ストレージを設定する
+--------------------------
 
-   In the main interface of OpenMediaVault, click on the ``Storage`` option in the left-side menu. In the ``Storage`` page, click on the ``Disks`` tab. On the ``Disks`` page, you will see all the disks on your Raspberry Pi. Ensure your NVMe PIP has a connected hard drive.
+   OpenMediaVault のメイン画面で、左側メニューから ``Storage`` をクリックし、 ``Disks`` タブを開きます。  
+   ここに Raspberry Pi に接続されているすべてのディスクが表示されます。NVMe PIP に接続したドライブが認識されていることを確認します。
 
    .. image:: img/omv/omv-disk.png
 
-   1. In the sidebar, click the ``File System`` option. Then create and mount a file system. Choose ``ext4`` as the file system type.
+   1. サイドバーで ``File System`` を選択し、新しいファイルシステムを作成してマウントします。ファイルシステムの種類には ``ext4`` を選択してください。
 
    .. image:: img/omv/omv-mount.png
 
-   2. Select Device, and save. 
+   2. Device を選択し、保存します。
    
-   .. note:: If you have set up the RAID, you will see the RAID device in the list. Just select it and save.
+   .. note:: RAID を構成した場合、デバイス一覧に RAID デバイスが表示されます。それを選択して保存してください。
 
    .. image:: img/omv/omv-mount-2.png
 
-   3. A window will appear, informing you that the file system is being created, please wait a moment.
+   3. ファイルシステムを作成中であることを示すウィンドウが表示されるので、処理が完了するまでしばらく待ちます。
 
    .. image:: img/omv/omv-mount-3.png
 
-   4. Once done, you will enter the ``Mount`` interface, select the file system you just created, and mount it to your Raspberry Pi.
+   4. 完了後、 ``Mount`` 画面に移動し、作成したファイルシステムを選択して Raspberry Pi にマウントします。
 
    .. image:: img/omv/omv-mount-4.png
 
-   .. note:: If you are using dual hard drives, you can repeat the above steps to also mount the second hard drive to your Raspberry Pi.
+   .. note:: ディスクが 2 台ある場合は、同じ手順を繰り返して 2 台目のドライブもマウントできます。
 
-   5. After mounting, please Apply, and then you can see the data on your hard drives in the file system.
+   5. マウント後、``Apply`` をクリックして設定を反映します。ファイルシステム一覧にハードドライブ上の領域が表示されていれば成功です。
 
    .. image:: img/omv/omv-mount-5.png
 
-   At this point, you have successfully configured OpenMediaVault and mounted your hard drives. You can now use OpenMediaVault to manage your storage.
+   これで OpenMediaVault 上でストレージが正しく構成され、ハードドライブがマウントされました。以降は OpenMediaVault からストレージ管理を行えます。
 
 
-6. Create a Shared Folder
+6. 共有フォルダを作成する
 ---------------------------------------
 
-   1. In the ``Storage`` page, go to the ``Shared Folders`` tab. And click the ``Create`` button.
+   1. ``Storage`` ページで ``Shared Folders`` タブを開き、 ``Create`` をクリックします。
 
    .. image:: img/omv/omv-share-1.png
 
-   2. In the ``Create Shared Folder`` page, enter the name of the shared folder, select the hard drive you want to share, the path of the shared folder, and set the permissions of the shared folder. Then click the ``Save`` button.
+   2. ``Create Shared Folder`` ページで、共有フォルダ名、使用するドライブ、フォルダパス、アクセス権を設定し、 ``Save`` をクリックします。
 
    .. image:: img/omv/omv-share-2.png
 
-   3. Now you can see the shared folder you just created. Confirm it is correct, then apply.
+   3. 作成された共有フォルダが一覧に表示されます。内容を確認し、問題なければ ``Apply`` をクリックして反映します。
 
    .. image:: img/omv/omv-share-3.png
 
-   You have now successfully created a shared folder. 
+   これで共有フォルダの作成が完了しました。
 
 
-7. Create a New User
+7. 新しいユーザーを作成する
 ---------------------------------------
 
-   To access the folder, we need to create a new user, please follow these steps:
+   共有フォルダへアクセスするために、新しいユーザーアカウントを作成します。以下の手順に従ってください。
 
-   1. In the ``User`` page, click the ``Create`` button.
+   1. ``User`` ページで ``Create`` をクリックします。
 
    .. image:: img/omv/omv-user-1.png
 
-   2. In the ``Create User`` page, enter the new user's username and password, then click the ``Save`` button.
+   2. ``Create User`` ページで新しいユーザー名とパスワードを入力し、 ``Save`` をクリックします。
 
    .. image:: img/omv/omv-user-2.png
 
-   You have now successfully created a new user.
+   これで新しいユーザーが作成されました。
 
 
-8. Set Permissions for the New User
+8. 新しいユーザーに権限を設定する
 ---------------------------------------
 
-   1. In the ``Shared Folders`` page, click on the shared folder you just created. Then click the ``Permissions`` button.
+   1. ``Shared Folders`` ページで、先ほど作成した共有フォルダを選択し、 ``Permissions`` ボタンをクリックします。
 
    .. image:: img/omv/omv-user-3.png
 
-   2. In the ``Permissions`` page, set the permissions. Then click the ``Save`` button.
+   2. ``Permissions`` ページで、ユーザーやグループに対するアクセス権を設定し、 ``Save`` をクリックします。
 
    .. image:: img/omv/omv-user-4.png
 
-   3. After completing, click the ``Apply`` button.
+   3. 設定後、 ``Apply`` をクリックして反映します。
 
    .. image:: img/omv/omv-user-5.png
 
-   You can now use this new user to access your shared folder.
+   これで新しいユーザーを使って共有フォルダへアクセスできるようになります。
 
 
-9. Configure the SMB Service
+9. SMB サービスを設定する
 ---------------------------------------
 
-   1. In the ``Services`` page, find the ``SMB/CIFS`` > ``Setting`` tab. And check the ``Enable`` option. Then click the ``Save`` button.
+   1. ``Services`` ページで ``SMB/CIFS`` → ``Setting`` タブを開き、 ``Enable`` にチェックを入れて ``Save`` をクリックします。
 
    .. image:: img/omv/omv-smb-1.png
 
-   2. Apply the changes by clicking the ``Apply`` button.
+   2. ``Apply`` をクリックして設定を反映します。
 
    .. image:: img/omv/omv-smb-2.png
 
-   3. Enter the ``Shares`` page, click the ``Create`` button.
+   3. ``Shares`` ページに移動し、 ``Create`` をクリックします。
 
    .. image:: img/omv/omv-smb-3.png
 
-   4. In the ``Create Share`` page, select the path of the shared folder. Then click the ``Save`` button. Incidentally, there are many options on this page that you can configure as needed.
+   4. ``Create Share`` ページで、共有フォルダのパスを選択し、 ``Save`` をクリックします。このページには他にも多くのオプションがあるので、必要に応じて設定してください。
 
    .. image:: img/omv/omv-smb-4.png
 
-   5. Click ``Apply``.
+   5. ``Apply`` をクリックします。
 
    .. image:: img/omv/omv-smb-5.png
 
-   You have now successfully configured the SMB service. You can now use the SMB protocol to access your shared folder.
+   これで SMB サービスの設定は完了です。SMB プロトコルを通じて共有フォルダへアクセスできるようになりました。
 
 
-10. Access the Shared Folder on Windows
----------------------------------------
+10. Windows から共有フォルダにアクセスする
+--------------------------------------------
 
-   1. Open ``This PC``, then click ``Map network drive``.
+   1. ``This PC`` （エクスプローラー）を開き、 ``Map network drive`` （ネットワークドライブの割り当て）をクリックします。
 
    .. image:: img/omv/omv-network-location-1.png
 
-   2. In the pop-up dialog box, enter the IP of the Raspberry Pi in the ``Folder`` field, for example, ``\\192.168.1.100\``, or the Raspberry Pi's hostname, for example, ``\\pi.local\``.
+   2. 表示されたダイアログの ``Folder`` 欄に Raspberry Pi の IP アドレス（例： ``\\192.168.1.100\`` ） もしくはホスト名（例： ``\\pi.local\`` ）を入力します。
 
    .. image:: img/omv/omv-network-location-2.png
 
-   3. Click the browse button, then select the shared folder you want to access. During this process, you will need to enter the username and password you created earlier.
+   3. ``Browse`` ボタンをクリックし、アクセスしたい共有フォルダを選択します。このとき、先ほど作成したユーザー名とパスワードの入力が求められます。
 
    .. image:: img/omv/omv-network-location-3.png
 
-   4. Check "Reconnect at sign-in", and click the ``Finish`` button.
+   4. 「Reconnect at sign-in（サインイン時に再接続）」にチェックを入れ、 ``Finish`` をクリックします。
 
    .. image:: img/omv/omv-network-location-4.png
    
-   5. You can now access the NAS shared folder.
+   5. これで NAS 上の共有フォルダにアクセスできるようになります。
 
    .. image:: img/omv/omv-network-location-5.png
 
-10. Access the Shared Folder on Mac
--------------------------------------
+10. Mac から共有フォルダにアクセスする
+---------------------------------------
 
-   1. In the ``Go`` menu, click ``Connect to Server``.
+   1. Finder の ``Go`` メニューから ``Connect to Server`` をクリックします。
 
    .. image:: img/omv/omv-mac-1.png
 
-   2. In the pop-up dialog box, enter the IP of the Raspberry Pi, such as ``smb://192.168.1.100``, or the Raspberry Pi's hostname, such as ``smb://pi.local``.
+   2. 表示されたダイアログで、Raspberry Pi の IP アドレス（例： ``smb://192.168.1.100`` ） またはホスト名（例： ``smb://pi.local`` ）を入力します。
 
    .. image:: img/omv/omv-mac-2.png
 
-   3. Click the ``Connect`` button.
+   3. ``Connect`` ボタンをクリックします。
 
    .. image:: img/omv/omv-mac-3.png
 
-   4. In the pop-up dialog box, enter the username and password you created earlier. Click the ``Connect`` button.
+   4. 表示されたダイアログで、先ほど作成したユーザー名とパスワードを入力し、再度 ``Connect`` をクリックします。
 
    .. image:: img/omv/omv-mac-4.png
 
-   5. You can now access the NAS shared folder.
+   5. これで NAS 上の共有フォルダにアクセスできるようになります。
 
    .. image:: img/omv/omv-mac-5.png
